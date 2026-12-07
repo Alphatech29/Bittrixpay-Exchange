@@ -33,7 +33,7 @@ export default function LegalLayout({ title, updated, intro, sections }) {
         </div>
       </header>
 
-      <div className="wrap grid gap-10 py-12 sm:py-16 lg:grid-cols-[15rem_minmax(0,44rem)] lg:justify-center lg:gap-20">
+      <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-10 py-12 sm:py-16 lg:grid-cols-[15rem_minmax(0,44rem)] lg:justify-center lg:gap-20">
         <nav aria-label="Sections of this page" className="lg:sticky lg:top-24 lg:self-start">
           <p className="text-[11px] font-semibold tracking-[0.22em] text-primary uppercase dark:text-accent">On this page</p>
           <ul className="mt-4 flex gap-2 overflow-x-auto pb-1 lg:block lg:space-y-1 lg:overflow-visible lg:pb-0">

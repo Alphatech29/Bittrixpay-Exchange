@@ -1,4 +1,6 @@
-import { ContactDetails, List, Notice, P, Sub } from '../components/site/LegalBits'
+import { Link } from 'react-router'
+import { SITE } from '../constants/site'
+import { List, Notice, P, Sub } from '../components/site/LegalBits'
 import LegalLayout from '../components/site/LegalLayout'
 
 const SECTIONS = [
@@ -8,15 +10,15 @@ const SECTIONS = [
     body: (
       <>
         <P>
-          These Terms of Service (the &quot;Terms&quot;) are a legal agreement between you and Bittrixpay (&quot;Bittrixpay&quot;,
-          &quot;we&quot;, &quot;us&quot;). They govern your use of the Bittrixpay mobile app and website (together, the
+          These Terms of Service (the &quot;Terms&quot;) are a legal agreement between you and {SITE.legalName}, a company registered in Nigeria (&quot;Bittrixpay&quot;, &quot;we&quot;, &quot;us&quot;). They govern your use of the Bittrixpay mobile app and website (together, the
           &quot;Service&quot;). By creating an account or using the Service you confirm that you have read and accepted these Terms
           and our Privacy Policy. If you do not accept them, do not use the Service.
         </P>
         <P>
           The Service lets you sell gift cards for Naira, deposit supported cryptocurrencies and convert them to Naira, withdraw
           the proceeds to your own Nigerian bank account, use your available balance to buy eSIM data plans, temporary virtual
-          numbers, digital accounts, airtime, data and electricity, and earn referral and ambassador rewards.
+          numbers, digital accounts, airtime, data and electricity, and take part in our welcome bonus, referral and
+          ambassador programmes.
         </P>
         <Notice title="Important">
           Bittrixpay is not a bank and not a mobile money wallet. Your balance is not a bank deposit or a savings account, does
@@ -267,30 +269,146 @@ const SECTIONS = [
     ),
   },
   {
-    id: 'rewards',
-    title: <>Referrals and ambassadors</>,
+    id: 'welcome-bonus',
+    title: <>Welcome bonus</>,
     body: (
       <>
         <P>
-          Bittrixpay may offer welcome bonuses, referral rewards and ambassador earnings. They are promotional benefits, not
-          legal entitlements, and they follow the rules shown in the app, which can include a minimum transaction before a bonus
-          unlocks or pays out, minimum payout amounts and payout schedules.
+          When a promotion is running, a new account may receive a welcome bonus. The amount is the one shown in the app when
+          your account is created.
         </P>
         <List
           items={[
-            'You may refer only real people who are new to Bittrixpay. Self-referrals, duplicate or fake accounts, and any attempt to manipulate the programme are prohibited.',
-            'A referral reward is earned when the referred person completes a qualifying transaction as the app describes.',
-            'If we find abuse, we may cancel rewards, reverse payouts, close accounts and take other action.',
-            'We may change, pause or end any bonus or programme at any time. Changes do not affect rewards that you have already earned under the rules in force at the time.',
+            'The bonus is credited to a locked balance. It cannot be withdrawn, spent or transferred while it is locked.',
+            'It unlocks and moves to your main balance once your activity reaches the qualifying level shown in the app: either a total in Naira across gift card sales, eSIM purchases and digital account purchases, or a total value in US dollars of confirmed crypto deposits.',
+            'Only one welcome bonus is available per person. Opening further accounts to claim it again is prohibited.',
+            'Transactions that are cancelled, reversed or found to be fraudulent do not count towards unlocking the bonus.',
           ]}
         />
+      </>
+    ),
+  },
+  {
+    id: 'referrals',
+    title: <>Referral programme</>,
+    body: (
+      <>
+        <Sub>Your referral code</Sub>
         <P>
-          Ambassadors are appointed by us and receive a personal promo code. They earn a fixed amount on qualifying gift card and
-          crypto trades by people who sign up with their code, and a share of our profit on eSIM, virtual number and digital
-          account purchases, at the rates shown in the app. Ambassadors must not make false or misleading claims about Bittrixpay,
-          including calling it a bank, a savings product or an investment, and must follow any additional rules we give them. We
-          may end an appointment at any time. Rewards may have tax implications for which you are responsible.
+          Every customer who is not an ambassador receives a personal referral code in the app. You may share it with people who
+          are new to Bittrixpay. A new user links to you by entering your code in the sign up form when they create their
+          account. A code cannot be added to an account after it has been created, and each account can be linked to only one
+          referrer.
         </P>
+        <Sub>When you earn</Sub>
+        <List
+          items={[
+            'You earn one referral reward for each person who signs up with your code and then completes a single qualifying transaction.',
+            'A qualifying transaction is an approved gift card sale, or a completed eSIM, virtual number or digital account purchase, at or above the qualifying amount in Naira shown in the app, or a confirmed crypto deposit at or above the qualifying value in US dollars shown in the app.',
+            'The reward amount is the amount in force on the day your friend creates their account, even if it changes later.',
+            'Until your friend qualifies, the referral is shown as pending. A pending referral is not a reward and has no cash value.',
+            'Each referred person can earn you a reward only once.',
+          ]}
+        />
+        <Sub>Your referral balance</Sub>
+        <P>
+          Rewards are credited to your referral balance. You can move any amount from your referral balance to your main balance
+          in the app, confirmed with your transaction PIN, and from there withdraw it to your bank account or spend it on
+          services. Your referral balance is not a bank deposit and earns no interest.
+        </P>
+        <Sub>The leaderboard</Sub>
+        <P>
+          By taking part, you agree that your username, profile picture, number of completed referrals and total referral
+          earnings may appear on the referral leaderboard that other customers can see in the app. Your name, email address and
+          phone number are not shown.
+        </P>
+      </>
+    ),
+  },
+  {
+    id: 'ambassadors',
+    title: <>Ambassador programme</>,
+    body: (
+      <>
+        <Sub>Appointment</Sub>
+        <P>
+          The ambassador programme is by appointment only. Anyone can apply through the <Link to="/ambassador">ambassador page</Link>,
+          but we decide in our discretion whom to appoint and are not required to give reasons. Being appointed does not make you
+          our employee, agent, partner or representative, and you may not make promises, sign anything or collect money on our
+          behalf.
+        </P>
+        <Sub>Your promo code</Sub>
+        <P>
+          Each ambassador receives a unique promo code. A new user links to you by entering it in the sign up form when they
+          create their account. We may change your code if it is misleading, offensive, confusing or needed for security.
+        </P>
+        <Sub>Earnings</Sub>
+        <List
+          items={[
+            'You earn on every successful transaction made by people who signed up with your code, for as long as your ambassador account is active.',
+            'For an approved gift card sale or a confirmed crypto deposit, you earn a fixed Naira amount per transaction.',
+            'For a delivered eSIM, a virtual number that receives its code, or a completed digital account order, you earn a percentage of the net profit we make on that order.',
+            'The current amounts and percentages are set by us and shown to you. A change applies to transactions completed after it takes effect.',
+            'Your own transactions never earn, and each transaction can pay only one earning.',
+          ]}
+        />
+        <Sub>Ambassador balance and payouts</Sub>
+        <P>
+          Earnings are credited to a separate ambassador balance. You can request a payout to a bank account saved in your own
+          name, confirmed with your transaction PIN, subject to the rules shown in the app at the time:
+        </P>
+        <List
+          items={[
+            'payouts can be requested only on the payout days we set, and no more than once a day;',
+            'each request must meet the minimum payout amount;',
+            'you must have brought in the minimum number of new sign ups with your code in the current calendar month;',
+            'every request is reviewed before it is paid. If a request is declined, the amount returns to your ambassador balance.',
+          ]}
+        />
+        <Sub>What ambassadors must not do</Sub>
+        <P>
+          Ambassadors earn only through the ambassador programme. You cannot use the referral programme or a referral balance while
+          you are an ambassador. You must describe Bittrixpay accurately and must not:
+        </P>
+        <List
+          items={[
+            'call Bittrixpay a bank, a mobile money wallet, a savings plan or an investment, or promise returns, rates or payout times the app does not show;',
+            'use our name, logo or brand in paid advertising, domain names, social media handles or materials that suggest you are Bittrixpay, without our written permission;',
+            'offer cash, gifts or other incentives to people for signing up, unless we have agreed it in writing;',
+            'send spam or unsolicited messages, or post your code where the platform rules forbid it;',
+            'ask anyone for their password, PIN or verification codes, or open or operate accounts for other people.',
+          ]}
+        />
+        <Sub>Suspension and ending the appointment</Sub>
+        <P>
+          We may suspend or end an appointment at any time, including if you break these Terms or become inactive. A suspended
+          ambassador account stops earning. If an appointment ends, we will pay out your remaining ambassador balance under the
+          payout rules, after deducting any earnings that are reversed or under review for fraud or abuse.
+        </P>
+      </>
+    ),
+  },
+  {
+    id: 'programme-rules',
+    title: <>Rules for all programmes</>,
+    body: (
+      <>
+        <P>
+          The welcome bonus, referral programme and ambassador programme are promotional benefits offered at our discretion. They
+          are not wages, interest or a return on money, and they are not a legal entitlement beyond what you have already earned
+          under these Terms.
+        </P>
+        <List
+          items={[
+            'Self-referral is prohibited. You may not sign up with your own code, refer accounts you control, or earn from accounts opened with false, borrowed or shared identities, devices or bank accounts.',
+            'Transactions made only to trigger a reward, such as circular trades or trades with no genuine purpose, do not qualify.',
+            'We may hold a reward or earning while we check suspected abuse, and may cancel or reverse it, recover it from any of your balances, and suspend or close the accounts involved if we find abuse.',
+            'Rewards and earnings linked to a transaction that is cancelled, refunded, reversed or found to be fraudulent may be reversed.',
+            'You are responsible for any tax that applies to what you earn.',
+            'We may change, pause or end any programme, or change its amounts and rules, at any time. We will show the changes in the app. Changes do not reduce rewards or earnings already credited to you under the rules in force at the time.',
+            'Our records of sign ups, qualifying transactions, rewards and earnings are final, unless there is a clear error. If you believe something is wrong, contact support within 30 days.',
+          ]}
+        />
       </>
     ),
   },
@@ -453,8 +571,8 @@ const SECTIONS = [
     body: (
       <>
         <P>
-          These Terms are governed by the laws of the Federal Republic of Nigeria. If you have a complaint, please contact us
-          first so we can try to resolve it. If we cannot resolve it within 30 days, either of us may take the matter to the
+          These Terms are governed by the laws of the Federal Republic of Nigeria. If you have a complaint or a question about these
+          Terms, please contact us first through the Help Center in the app so we can try to resolve it. If we cannot resolve it within 30 days, either of us may take the matter to the
           courts of competent jurisdiction in Nigeria, which have jurisdiction over it. Nothing here limits your right to complain
           to a regulator.
         </P>
@@ -476,16 +594,6 @@ const SECTIONS = [
             'A person who is not a party to these Terms has no right to enforce them.',
           ]}
         />
-      </>
-    ),
-  },
-  {
-    id: 'contact',
-    title: <>Contact us</>,
-    body: (
-      <>
-        <P>Questions about these Terms, or a complaint? Reach us here:</P>
-        <ContactDetails title="Bittrixpay support" />
       </>
     ),
   },

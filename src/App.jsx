@@ -17,6 +17,7 @@ import GiftCards from './general/giftcards.jsx'
 import Home from './general/home.jsx'
 import NotFound from './general/notfound.jsx'
 import PrivacyPolicy from './general/privacypolicy.jsx'
+import RfiPolicy from './general/rfipolicy.jsx'
 import TermsOfService from './general/termsofservice.jsx'
 import VirtualNumbers from './general/virtualnumbers.jsx'
 import { DETAIL_PAGE_TITLES, NOT_FOUND_TITLE, PAGE_TITLES as titles } from './constants/pageTitles'
@@ -67,6 +68,7 @@ function App() {
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
           <Route path="/cookie-policy" element={<CookiePolicy />} />
+          <Route path="/rfi-policy" element={<RfiPolicy />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

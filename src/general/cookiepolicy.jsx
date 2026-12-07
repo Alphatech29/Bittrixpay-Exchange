@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
+import { SITE } from '../constants/site'
 import { Link } from 'react-router'
-import { ContactDetails, List, P } from '../components/site/LegalBits'
+import { List, P } from '../components/site/LegalBits'
 import { clearStoredTheme, getStoredTheme, useTheme } from '../theme'
 
 const EFFECTIVE = '7 December 2026'
@@ -12,6 +13,7 @@ const GLANCE = [
   { label: 'Analytics or tracking', value: 'None' },
   { label: 'Cookies set by this website', value: 'None' },
   { label: 'Browser storage on this website', value: 'One item' },
+  { label: 'Outside font services', value: 'None' },
   { label: 'Sale of your data', value: 'Never' },
 ]
 
@@ -214,7 +216,8 @@ const SECTIONS = [
     title: 'Introduction and scope',
     clauses: [
       <>
-        This Cookie Policy explains how Bittrixpay (&quot;Bittrixpay&quot;, &quot;we&quot;, &quot;us&quot;) uses cookies and similar
+        This Cookie Policy explains how {SITE.legalName}, a company registered in Nigeria
+        (&quot;Bittrixpay&quot;, &quot;we&quot;, &quot;us&quot;), uses cookies and similar
         technologies on the website at bittrixpay.com (the &quot;Website&quot;) and in the Bittrixpay mobile app for Android and iOS
         (the &quot;App&quot;).
       </>,
@@ -271,7 +274,12 @@ const SECTIONS = [
     clauses: [
       <>
         The Website does not set cookies. Requests the Website makes to our own servers, for example to load app store links,
-        contact details and gift card rates, are made without cookies. Our typefaces are served from our own servers, so no font provider is contacted.
+        contact details and gift card rates, are made without cookies.
+      </>,
+      <>
+        Our typefaces, Inter and Plus Jakarta Sans, are stored on and served from our own servers. Loading a page does not contact
+        Google Fonts or any other font provider, so no outside party receives your IP address or browser details for that
+        purpose.
       </>,
       <>The Website stores one item in your browser:</>,
     ],
@@ -351,6 +359,11 @@ const SECTIONS = [
         Removing items from your device does not delete records we are required to keep on our servers. To ask about those, or to
         delete your account, see our <Link to="/privacy-policy">Privacy Policy</Link>.
       </>,
+      <>
+        For questions about this policy or how we use these technologies, contact our Data Protection Officer through the Help Center
+        in the app. You also have the right to complain to the Nigeria Data Protection Commission
+        at ndpc.gov.ng.
+      </>,
     ],
   },
   {
@@ -363,17 +376,6 @@ const SECTIONS = [
         ask for consent where consent is needed.
       </>,
     ],
-  },
-  {
-    id: 'contact',
-    title: 'Contact and complaints',
-    clauses: [
-      <>
-        For questions about this policy or how we use these technologies, contact our Data Protection Officer. You also have the
-        right to complain to the Nigeria Data Protection Commission at ndpc.gov.ng.
-      </>,
-    ],
-    after: <ContactDetails title="Bittrixpay, Data Protection Officer" />,
   },
 ]
 

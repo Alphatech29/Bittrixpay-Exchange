@@ -33,38 +33,11 @@ export function Notice({ title, children }) {
   )
 }
 
-// Contact block that reads the support details saved in admin settings
-export function ContactDetails({ title }) {
+// The legal inbox from admin settings as an inline link, falling back to the support email
+export function LegalEmail({ subject }) {
   const { contact } = usePublicSettings()
-  return (
-    <div className="mt-5 rounded-2xl border border-line bg-panel p-5">
-      <p className="font-semibold text-content">{title}</p>
-      <dl className="mt-3 space-y-2 text-[14.5px]">
-        {contact.email && (
-          <div className="flex flex-wrap gap-x-3">
-            <dt className="w-16 text-muted">Email</dt>
-            <dd>
-              <a href={`mailto:${contact.email}`}>{contact.email}</a>
-            </dd>
-          </div>
-        )}
-        {contact.phone && (
-          <div className="flex flex-wrap gap-x-3">
-            <dt className="w-16 text-muted">Phone</dt>
-            <dd>{contact.phone}</dd>
-          </div>
-        )}
-        {contact.address && (
-          <div className="flex flex-wrap gap-x-3">
-            <dt className="w-16 text-muted">Address</dt>
-            <dd className="max-w-sm">{contact.address}</dd>
-          </div>
-        )}
-        <div className="flex flex-wrap gap-x-3">
-          <dt className="w-16 text-muted">In the app</dt>
-          <dd>Help Center, then Contact Support</dd>
-        </div>
-      </dl>
-    </div>
-  )
+  const email = contact.legalEmail || contact.email
+  if (!email) return <>our legal team through the Help Center in the app</>
+  const href = subject ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : `mailto:${email}`
+  return <a href={href}>{email}</a>
 }

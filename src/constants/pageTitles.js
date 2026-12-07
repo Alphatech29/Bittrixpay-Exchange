@@ -13,6 +13,7 @@ export const PAGE_TITLES = {
   '/privacy-policy': 'Privacy Policy | Bittrixpay',
   '/terms-of-service': 'Terms of Service | Bittrixpay',
   '/cookie-policy': 'Cookie Policy | Bittrixpay',
+  '/rfi-policy': 'Law Enforcement RFI Guidance | Bittrixpay',
   '/contact': 'Contact us | Bittrixpay',
 }
 

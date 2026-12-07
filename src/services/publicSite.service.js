@@ -14,7 +14,12 @@ function cleanSettings(data) {
   return {
     site: { name: text(data?.site?.name), tagline: text(data?.site?.tagline) },
     storeLinks: { ios: safeUrl(store.ios), android: safeUrl(store.android) },
-    contact: { email: text(contact.email), phone: text(contact.phone), address: text(contact.address) },
+    contact: {
+      email: text(contact.email),
+      legalEmail: text(contact.legalEmail),
+      phone: text(contact.phone),
+      address: text(contact.address),
+    },
     social: {
       facebook: safeUrl(social.facebook),
       x: safeUrl(social.x),

@@ -1,5 +1,6 @@
 import LegalLayout from '../components/site/LegalLayout'
-import { ContactDetails, List, P, Sub } from '../components/site/LegalBits'
+import { SITE } from '../constants/site'
+import { List, P, Sub } from '../components/site/LegalBits'
 
 // A small table of purpose, data and lawful basis that stacks into cards on phones
 function Basis({ rows }) {
@@ -25,7 +26,8 @@ const SECTIONS = [
     body: (
       <>
         <P>
-          Bittrixpay (&quot;Bittrixpay&quot;, &quot;we&quot;, &quot;us&quot;) runs a mobile app and this website that let you sell
+          {SITE.legalName}, a company registered in Nigeria (&quot;Bittrixpay&quot;, &quot;we&quot;,
+          &quot;us&quot;), runs a mobile app and this website that let you sell
           gift cards for Naira, deposit crypto and convert it to Naira, and withdraw the proceeds to your own bank account. You
           can also use your available balance to buy eSIMs, virtual numbers, digital accounts, airtime, data and electricity, and
           earn through our referral and ambassador programmes. Bittrixpay is not a bank and not a mobile money wallet.
@@ -65,7 +67,7 @@ const SECTIONS = [
           items={[
             'Transaction records: gift card sales and their review outcome, crypto deposits and conversions, withdrawals, airtime, data and electricity purchases, eSIM orders and top ups, virtual number orders and digital account purchases, with amounts, rates, references, timestamps and status.',
             'Balance information: your Naira balance and ledger, and the blockchain deposit addresses generated for you.',
-            'Referral and ambassador information: your referral code, who referred you, the ambassador promo code you signed up with, and the rewards earned or paid. If you are an ambassador, your promo code, the customers who joined with it and your earnings.',
+            'Referral and ambassador information: your referral code, who referred you, the ambassador promo code you signed up with, and the rewards earned or paid. If you are an ambassador, your promo code, the customers who joined with it and your earnings. If you take part in referrals, your username, profile picture, completed referral count and referral earnings appear on the in-app leaderboard that other customers can see.',
             'Account activity logs: sign-ins, password and PIN changes, verification outcomes and similar security events.',
           ]}
         />
@@ -342,10 +344,15 @@ const SECTIONS = [
           ]}
         />
         <P>
-          To use any of these rights, contact us using the details at the end of this policy. We may ask you to confirm your
+          To use any of these rights, or to ask about this policy, contact our Data Protection Officer through the Help
+          Center in the app. We may ask you to confirm your
           identity first, to protect your account. We aim to respond within one month. If a request is complex we will tell you
           why we need longer, and if we cannot meet it, for example because the law requires us to keep the data, we will explain
           our reasons.
+        </P>
+        <P>
+          We would like the chance to resolve any concern first. You also have the right to complain to the Nigeria Data
+          Protection Commission (ndpc.gov.ng) if you believe your data has been handled unlawfully, and you may go to court.
         </P>
         <P>
           You can update many details yourself in the app. You can switch off push notifications in your phone settings, and you
@@ -375,7 +382,7 @@ const SECTIONS = [
         <P>
           Bittrixpay is for people aged 18 and over. We do not knowingly collect personal data from anyone under 18. If we learn
           that we have, we will delete it and close the account. If you believe a child has given us their data, please tell us
-          using the contact details below.
+          through the Help Center in the app.
         </P>
       </>
     ),
@@ -404,23 +411,6 @@ const SECTIONS = [
           version here with a new date, and where a change is significant we will tell you in the app or by email before it takes
           effect. If you keep using the service after a change takes effect, you accept the updated policy, and where the law
           requires your consent we will ask for it again.
-        </P>
-      </>
-    ),
-  },
-  {
-    id: 'contact',
-    title: <>Contact and complaints</>,
-    body: (
-      <>
-        <P>
-          For questions about this policy, to use your rights, or to report a privacy concern, contact our Data Protection
-          Officer:
-        </P>
-        <ContactDetails title="Bittrixpay, Data Protection Officer" />
-        <P>
-          We would like the chance to resolve any concern first. You also have the right to complain to the Nigeria Data
-          Protection Commission (ndpc.gov.ng) if you believe your data has been handled unlawfully, and you may go to court.
         </P>
       </>
     ),

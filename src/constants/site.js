@@ -2,6 +2,7 @@
 
 export const SITE = {
   name: 'Bittrixpay',
+  legalName: 'BITTRIX TRADE AND BUSINESS SERVICES LIMITED',
   tagline: 'Gift cards and crypto, paid out in Naira.',
   description: 'Bittrixpay lets you sell gift cards and convert crypto to Naira, then withdraw to your own bank account. You can also use your balance for eSIMs, virtual numbers, digital accounts and everyday bills, and earn through referrals and the ambassador programme.',
 }
@@ -93,6 +94,7 @@ export const FOOTER_COLUMNS = [
       { label: 'Privacy policy', to: '/privacy-policy' },
       { label: 'Terms of service', to: '/terms-of-service' },
       { label: 'Cookie policy', to: '/cookie-policy' },
+      { label: 'Law enforcement RFIs', to: '/rfi-policy' },
     ],
   },
 ]
