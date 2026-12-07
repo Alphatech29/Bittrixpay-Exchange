@@ -3,7 +3,7 @@ import StoreBadges from './StoreBadges'
 import { Headline } from './Section'
 
 // Closing call to action: deep panel with the store badges
-export default function CtaBand({ title = 'Put your money to work, from your pocket.', accent = '', text }) {
+export default function CtaBand({ title = 'Everything you pay for, from your pocket.', accent = '', text }) {
   return (
     <section id="download" className="wrap scroll-mt-24 pb-14 sm:pb-20 lg:pb-24">
       <Reveal className="relative isolate overflow-hidden rounded-[2rem] bg-deep px-6 py-12 text-concrete ring-1 ring-golden-dream/15 sm:px-12 sm:py-16 lg:px-16">

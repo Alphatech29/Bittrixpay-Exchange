@@ -35,6 +35,19 @@ export function setTheme(next) {
   update(next)
 }
 
+export function getStoredTheme() {
+  return readStored()
+}
+
+// Removes the saved choice so the site falls back to the default light theme
+export function clearStoredTheme() {
+  try {
+    localStorage.removeItem(STORAGE_KEY)
+  } catch {
+  }
+  update('light')
+}
+
 function subscribe(listener) {
   listeners.add(listener)
   return () => listeners.delete(listener)

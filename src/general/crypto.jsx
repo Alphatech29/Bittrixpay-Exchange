@@ -37,7 +37,7 @@ const PRINCIPLES = [
 ]
 
 const FAQS = [
-  { q: 'Which cryptocurrencies are supported?', a: 'You can hold and convert BTC, ETH, USDT, USDC, BNB, SOL and TRX from the Wallet tab.' },
+  { q: 'Which cryptocurrencies are supported?', a: 'You can deposit BTC, ETH, USDT, USDC, BNB, SOL and TRX and convert them from the Wallet tab.' },
   { q: 'Are the prices on this page what I will get?', a: 'These are live market prices for reference. The Naira amount you receive is shown on the confirmation screen in the app before you approve a swap.' },
   { q: 'Why does my deposit need confirmations?', a: 'Your deposit is credited once the network has confirmed the transaction enough times. The number needed depends on the coin and network.' },
   { q: 'Can I send from any network?', a: 'Only send on the network shown for the address. Coins sent on the wrong network may not arrive, so check it before you send.' },
@@ -95,7 +95,7 @@ function Hero({ status, updatedAt }) {
           {status === 'ready' ? `Live market, updated ${updatedAt?.toLocaleTimeString('en-GB')}` : 'Connecting to the market'}
         </p>
         <h1 className="headline mt-6 max-w-3xl text-[2.4rem] text-concrete! sm:text-5xl lg:text-[3.8rem]">
-          Seven coins. One wallet. <span className="accent text-accent!">Paid out in Naira.</span>
+          Seven coins. One quick swap. <span className="accent text-accent!">Paid out in Naira.</span>
         </h1>
         <p className="mt-6 max-w-xl text-[16.5px] leading-relaxed text-concrete/70">
           Watch the market, deposit to your own address, swap to Naira in a few taps and withdraw to your bank account.
@@ -267,7 +267,7 @@ function Marketplace({ stats, series, status }) {
 function Principles() {
   return (
     <Section>
-      <SectionHead eyebrow="Built for crypto" title="Fast to move," accent="careful with your money." />
+      <SectionHead eyebrow="Built for crypto" title="Fast to swap," accent="careful with every step." />
       <div className="mt-12 grid gap-10 border-t border-line pt-10 md:grid-cols-3">
         {PRINCIPLES.map((item, index) => (
           <Reveal key={item.title} delay={index * 90}>

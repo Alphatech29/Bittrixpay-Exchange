@@ -25,10 +25,10 @@ const SECTIONS = [
     body: (
       <>
         <P>
-          Bittrixpay (&quot;Bittrixpay&quot;, &quot;we&quot;, &quot;us&quot;) provides a digital wallet through a mobile app and this
-          website. Through the app you can deposit and swap crypto, fund a Naira wallet, withdraw to a bank account, buy airtime,
-          data and electricity, buy eSIMs, rent virtual numbers, buy digital accounts and gift card services, and earn referral
-          rewards.
+          Bittrixpay (&quot;Bittrixpay&quot;, &quot;we&quot;, &quot;us&quot;) runs a mobile app and this website that let you sell
+          gift cards for Naira, deposit crypto and convert it to Naira, and withdraw the proceeds to your own bank account. You
+          can also use your available balance to buy eSIMs, virtual numbers, digital accounts, airtime, data and electricity, and
+          earn through our referral and ambassador programmes. Bittrixpay is not a bank and not a mobile money wallet.
         </P>
         <P>
           We are the data controller for the personal data described in this policy. This means we decide why and how it is
@@ -55,6 +55,7 @@ const SECTIONS = [
             'Security credentials: a login PIN and a separate transaction PIN. Passwords and PINs are stored only in one-way hashed form, so our staff cannot read them.',
             'Identity verification details (KYC): your full name, date of birth, gender, residential address and country, a selfie, a photo of a government-issued identity document and its type, and a proof of address document and its type.',
             'Payment details: bank name, account number and account name for the bank accounts you save for withdrawals.',
+            'Gift card details: the brand, country, card type, value and quantity of each card you sell, the codes of e-code cards, and the photos you upload of physical cards and receipts.',
             'Messages you send us: support requests and anything you attach to them.',
           ]}
         />
@@ -62,9 +63,9 @@ const SECTIONS = [
         <Sub>Information created when you use the service</Sub>
         <List
           items={[
-            'Transaction records: deposits, swaps, withdrawals, airtime, data and electricity purchases, eSIM orders and top ups, virtual number orders, digital account and gift card purchases and sales, with amounts, references, timestamps and status.',
-            'Wallet information: your Naira balance and ledger, and the blockchain deposit addresses generated for you.',
-            'Referral information: your referral code, who referred you, and the rewards earned or paid.',
+            'Transaction records: gift card sales and their review outcome, crypto deposits and conversions, withdrawals, airtime, data and electricity purchases, eSIM orders and top ups, virtual number orders and digital account purchases, with amounts, rates, references, timestamps and status.',
+            'Balance information: your Naira balance and ledger, and the blockchain deposit addresses generated for you.',
+            'Referral and ambassador information: your referral code, who referred you, the ambassador promo code you signed up with, and the rewards earned or paid. If you are an ambassador, your promo code, the customers who joined with it and your earnings.',
             'Account activity logs: sign-ins, password and PIN changes, verification outcomes and similar security events.',
           ]}
         />
@@ -118,8 +119,13 @@ const SECTIONS = [
             },
             {
               purpose: 'Process your transactions',
-              data: 'Transaction, wallet, bank account and supplier data.',
+              data: 'Transaction, balance, bank account and supplier data.',
               basis: 'performance of our contract with you.',
+            },
+            {
+              purpose: 'Review the gift cards you sell',
+              data: 'Card brand, country, type, value, codes and photos, and your transaction history.',
+              basis: 'performance of our contract with you, and our legitimate interest in preventing fraud.',
             },
             {
               purpose: 'Verify your identity and prevent money laundering and fraud',
@@ -148,7 +154,7 @@ const SECTIONS = [
             },
             {
               purpose: 'Pay referral and ambassador rewards',
-              data: 'Referral records, earnings, withdrawal bank details.',
+              data: 'Referral and ambassador records, promo codes, earnings, withdrawal bank details.',
               basis: 'performance of our contract with you.',
             },
             {
@@ -177,7 +183,7 @@ const SECTIONS = [
     body: (
       <>
         <P>
-          Higher wallet limits require identity verification in two stages. The first stage collects your name, date of birth,
+          Higher transaction limits require identity verification in two stages. The first stage collects your name, date of birth,
           gender, address, a selfie and a proof of address. The second stage collects a government-issued identity document, a
           selfie and a proof of address.
         </P>
@@ -204,6 +210,7 @@ const SECTIONS = [
           items={[
             'Payment, banking and settlement partners that help us process deposits, withdrawals and transfers.',
             'Service fulfilment partners that help us deliver the products and services you order in the app. They receive only what an order needs, such as a destination or account reference.',
+            'Gift card partners that help us check and redeem the cards you sell. They receive the card details needed for that, such as the code or card photo, and not your identity documents.',
             'Technology and infrastructure partners that help us host our systems, store files, send email and deliver notifications to your device.',
             'Professional advisers such as auditors and lawyers, under duties of confidentiality.',
             'Regulators, law enforcement and courts, where the law requires or permits it. This can include the NDPC, the Central Bank of Nigeria, the Nigerian Financial Intelligence Unit and the Economic and Financial Crimes Commission.',
@@ -240,7 +247,7 @@ const SECTIONS = [
           Crypto transactions are recorded on public blockchains that we do not own or control. Wallet addresses and transaction
           details on a blockchain are public and permanent. They cannot be altered or erased by us or anyone else, so the right
           to erasure cannot apply to that on-chain record. We keep our own internal records of your deposits and swaps in line
-          with the retention rules below.
+          with the retention rules below. Crypto deposits are confirmed on chain before they are credited to you.
         </P>
       </>
     ),
@@ -299,7 +306,7 @@ const SECTIONS = [
         </P>
         <P>
           Deleting your account does not delete your records. We keep your transaction records, including your crypto deposits,
-          swaps, withdrawals and wallet activity, together with your identity verification records and related security logs.
+          conversions, gift card sales, withdrawals and balance activity, together with your identity verification records and related security logs.
           We keep them because crypto and financial transactions can be the subject of later investigations, disputes, fraud
           and money laundering enquiries, and claims, and because the law requires us to keep them. Keeping them lets us trace a
           transaction and respond to regulators, law enforcement and courts when asked.
@@ -428,5 +435,5 @@ const INTRO = (
 )
 
 export default function PrivacyPolicy() {
-  return <LegalLayout title="Privacy Policy" updated="6 December 2026" intro={INTRO} sections={SECTIONS} />
+  return <LegalLayout title="Privacy Policy" updated="7 December 2026" intro={INTRO} sections={SECTIONS} />
 }

@@ -1,11 +1,9 @@
-import { GIFT_CARD_BRANDS } from './giftCards'
-
 // Shared data for the public website: services, navigation, store links and common FAQs
 
 export const SITE = {
   name: 'Bittrixpay',
-  tagline: 'One wallet for everything you pay for.',
-  description: 'Bittrixpay is a secure digital wallet for everyday payments. Buy eSIMs, virtual numbers and digital accounts, swap crypto to Naira, and pay for airtime, data and electricity, all in one trusted app.',
+  tagline: 'Gift cards and crypto, paid out in Naira.',
+  description: 'Bittrixpay lets you sell gift cards and convert crypto to Naira, then withdraw to your own bank account. You can also use your balance for eSIMs, virtual numbers, digital accounts and everyday bills, and earn through referrals and the ambassador programme.',
 }
 
 export const SERVICES = [
@@ -70,6 +68,7 @@ export const SERVICES = [
 export const NAV_LINKS = [
   { label: 'Blog', to: '/blog' },
   { label: 'About', to: '/about' },
+  { label: 'Ambassador', to: '/ambassador' },
   { label: 'Contact', to: '/contact' },
 ]
 
@@ -83,6 +82,7 @@ export const FOOTER_COLUMNS = [
     links: [
       { label: 'Home', to: '/' },
       { label: 'About', to: '/about' },
+      { label: 'Ambassador', to: '/ambassador' },
       { label: 'Blog', to: '/blog' },
       { label: 'Contact', to: '/contact' },
     ],
@@ -100,33 +100,6 @@ export const FOOTER_COLUMNS = [
 // Paths that belong under the Services menu, used to mark the menu item active
 export const SERVICE_PATHS = SERVICES.map((service) => service.to)
 
-export const HOME_FAQS = [
-  {
-    q: 'How do I create an account?',
-    a: 'Download the app, tap Sign Up and enter your email, phone number and a password. You then verify your email to activate your account.',
-  },
-  {
-    q: 'Is Bittrixpay available in my country?',
-    a: 'Bittrixpay currently supports users in Nigeria for local bank transfers, with crypto features available worldwide.',
-  },
-  {
-    q: 'How do I fund my wallet?',
-    a: 'Tap Deposit on your dashboard and choose Crypto, to send to your unique wallet address, or Local, to transfer to your dedicated bank account number.',
-  },
-  {
-    q: 'How long do withdrawals take?',
-    a: 'Bank withdrawals are typically processed within a few minutes, but can take up to 24 hours during high volume periods.',
-  },
-  {
-    q: 'Are there fees for deposits or withdrawals?',
-    a: 'Crypto network fees apply to blockchain transactions. Local bank transfers currently have no additional Bittrixpay fees.',
-  },
-  {
-    q: 'Which cryptocurrencies are supported?',
-    a: 'You can hold and convert BTC, ETH, USDT, USDC, BNB, SOL and TRX from the Wallet tab.',
-  },
-]
-
 export const NETWORK_LOGOS = [
   { name: 'MTN', src: '/networks/mtn.png' },
   { name: 'Airtel', src: '/networks/airtel.png' },
@@ -143,10 +116,6 @@ export const COIN_LOGOS = [
   { name: 'Solana', symbol: 'SOL', src: '/crypto/sol.png' },
   { name: 'Tron', symbol: 'TRX', src: '/crypto/tron.png' },
 ]
-
-const HOME_GIFT_CARDS = ['amazon', 'apple', 'steam', 'googleplay', 'playstation', 'razer']
-
-export const GIFT_CARD_LOGOS = HOME_GIFT_CARDS.map((key) => GIFT_CARD_BRANDS.find((brand) => brand.key === key))
 
 export const DISCO_LOGOS = [
   { name: 'AEDC', src: '/electricity/aedc.png' },

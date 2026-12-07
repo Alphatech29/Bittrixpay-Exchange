@@ -87,7 +87,7 @@ function Related({ current }) {
   const others = SERVICES.filter((service) => service.key !== current).slice(0, 3)
   return (
     <Section>
-      <SectionHead eyebrow="Keep going" title="More from your" accent="one wallet." />
+      <SectionHead eyebrow="Keep going" title="More from" accent="Bittrixpay." />
       <div className="mt-12 grid gap-4 md:grid-cols-3">
         {others.map((service, index) => (
           <Reveal key={service.key} delay={index * 90} className="flex">

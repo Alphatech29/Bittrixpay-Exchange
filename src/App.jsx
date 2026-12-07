@@ -4,6 +4,7 @@ import Footer from './components/partials/footer'
 import Header from './components/partials/header'
 import About from './general/about.jsx'
 import AirtimeData from './general/airtimedata.jsx'
+import Ambassador from './general/ambassador.jsx'
 import Blog from './general/blog.jsx'
 import BlogPost from './general/blogpost.jsx'
 import Contact from './general/contact.jsx'
@@ -52,6 +53,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
+          <Route path="/ambassador" element={<Ambassador />} />
           <Route path="/crypto" element={<Crypto />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />

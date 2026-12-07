@@ -14,15 +14,36 @@ const SECTIONS = [
           and our Privacy Policy. If you do not accept them, do not use the Service.
         </P>
         <P>
-          The Service lets you hold a Naira wallet, deposit and swap supported cryptocurrencies, withdraw to a Nigerian bank
-          account, buy airtime, data and electricity, buy eSIM data plans, rent temporary virtual numbers, buy digital accounts,
-          sell gift cards, and earn referral and ambassador rewards.
+          The Service lets you sell gift cards for Naira, deposit supported cryptocurrencies and convert them to Naira, withdraw
+          the proceeds to your own Nigerian bank account, use your available balance to buy eSIM data plans, temporary virtual
+          numbers, digital accounts, airtime, data and electricity, and earn referral and ambassador rewards.
         </P>
         <Notice title="Important">
-          Bittrixpay is not a bank. Your wallet balance is not a bank deposit, does not earn interest, and is not insured by the
-          Nigeria Deposit Insurance Corporation or any other deposit protection scheme. Crypto assets are volatile and carry risk
-          of loss.
+          Bittrixpay is not a bank and not a mobile money wallet. Your balance is not a bank deposit or a savings account, does
+          not earn interest, and is not insured by the Nigeria Deposit Insurance Corporation or any other deposit protection
+          scheme. Crypto assets are volatile and carry risk of loss.
         </Notice>
+      </>
+    ),
+  },
+  {
+    id: 'our-role',
+    title: <>What Bittrixpay is</>,
+    body: (
+      <>
+        <P>
+          Bittrixpay is a trading and payments service that sits between you and the value you want to exchange. You bring a
+          gift card or crypto, we review or confirm it, pay you its Naira value at the rate shown, and you withdraw that Naira to
+          your bank account or spend it on the digital services in the app.
+        </P>
+        <List
+          items={[
+            'We do not take deposits, offer savings, pay interest or lend money.',
+            'We do not offer investment products, and we do not lend out or invest any balance shown in your account.',
+            'Your balance exists only so you can withdraw it or spend it in the app. It is not a place to store money.',
+            'We are not a mobile money operator, and your balance cannot be sent to other users as a peer to peer transfer.',
+          ]}
+        />
       </>
     ),
   },
@@ -77,21 +98,22 @@ const SECTIONS = [
     ),
   },
   {
-    id: 'wallet',
-    title: <>Your wallet</>,
+    id: 'balance',
+    title: <>Your balance</>,
     body: (
       <>
         <Sub>Naira balance</Sub>
         <P>
-          Your Naira balance is the amount recorded in our system as owed to you. You can fund it by bank transfer to the account
-          details shown in the app, or by swapping crypto. Our records of your balance and transactions are the authoritative
-          record, unless there is a clear error.
+          Your Naira balance is the amount recorded in our system as owed to you from an approved gift card sale, a crypto
+          conversion, a bank transfer you made to pay for services, a refund or an earned reward. It is there for you to withdraw
+          or spend. Our records of your balance and transactions are the authoritative record, unless there is a clear error.
         </P>
-        <Sub>Crypto held for you</Sub>
+        <Sub>Crypto deposits awaiting conversion</Sub>
         <P>
-          When you deposit crypto we hold it on your behalf. You have a right to the balance shown in your wallet, but you do not
-          control the private keys, and we may move and consolidate deposited assets within our own operational wallets. We do not
-          lend out or invest your balance.
+          When your crypto deposit is confirmed, it is credited to your account so that you can convert it to Naira. Until you
+          convert it, you have a right to the amount shown, but you do not control the private keys, and we may move and
+          consolidate deposited assets within our own operational wallets. We are not a crypto storage or custody service, and
+          the value of unconverted crypto can fall. We do not lend out or invest any balance.
         </P>
         <Sub>Mistakes and reversals</Sub>
         <P>
@@ -146,7 +168,7 @@ const SECTIONS = [
           items={[
             'Check the bank, account number and account name carefully. You are responsible for the details you enter, and we are not liable for a transfer sent to the account you specified.',
             'Withdrawals are usually completed within minutes but can take up to 24 hours, or longer where checks or bank delays apply.',
-            'If a withdrawal fails, the money is returned to your wallet.',
+            'If a withdrawal fails, the money is returned to your balance.',
             'We may delay, hold or refuse a withdrawal while we carry out security, fraud or compliance checks.',
           ]}
         />
@@ -159,7 +181,7 @@ const SECTIONS = [
     body: (
       <>
         <P>
-          You can pay for the following from your wallet. Prices are shown in Naira before you confirm. Some products are
+          You can pay for the following from your available balance. Prices are shown in Naira before you confirm. Some products are
           delivered by our service partners, and delivery depends on them.
         </P>
         <Sub>Airtime, data and electricity</Sub>
@@ -191,13 +213,13 @@ const SECTIONS = [
         <Sub>If an order is unclear</Sub>
         <P>
           If we cannot immediately confirm the outcome of an order, your money may be held while we check with the supplier.
-          It will then be completed, or returned to your wallet if the order did not go through. Please check your history
+          It will then be completed, or returned to your balance if the order did not go through. Please check your history
           before buying again.
         </P>
         <Sub>Refunds</Sub>
         <P>
           Where a product is delivered as described, it is not refundable. Where we cannot deliver it, or it is not delivered
-          as described because of a fault on our side or the supplier&apos;s, we will refund your wallet or replace it. Nothing in
+          as described because of a fault on our side or the supplier&apos;s, we will refund your balance or replace it. Nothing in
           this section limits any right you have under Nigerian consumer protection law.
         </P>
       </>
@@ -209,13 +231,16 @@ const SECTIONS = [
     body: (
       <>
         <P>
-          You can submit gift cards for sale at the rates shown in the app. By submitting a card you confirm that you own it, that
-          it is genuine, valid, unused and lawfully obtained, and that you have provided accurate details and images.
+          You can sell supported gift cards at the rates shown in the app. Rates depend on the brand, the country the card was
+          issued for and whether it is an e-code or a physical card. By submitting a card you confirm that you own it, that it is
+          genuine, valid, unused and lawfully obtained, and that you have provided accurate details, codes and images.
         </P>
         <List
           items={[
+            'For an e-code you enter the card codes. For a physical card you upload clear photos of the card and its receipt where asked.',
+            'The payout shown before you submit is the card value multiplied by the rate and the number of cards.',
             'Each submission is reviewed by our team and is pending until it is approved or rejected.',
-            'If approved, the amount at the rate shown for your submission is credited to your wallet.',
+            'If approved, the payout is credited to your balance, ready to withdraw to your bank account or spend in the app.',
             'We may reject a card that is invalid, already used, duplicated, unreadable, or does not match the details given.',
             'Rates can change. The rate that applies is the one shown when you submit.',
             'If a card is later found to be fraudulent or already redeemed, we may reverse the credit, recover it from your balance, close your account and report you to the authorities.',
@@ -247,7 +272,7 @@ const SECTIONS = [
     body: (
       <>
         <P>
-          Bittrixpay may offer welcome bonuses, referral rewards and ambassador commissions. They are promotional benefits, not
+          Bittrixpay may offer welcome bonuses, referral rewards and ambassador earnings. They are promotional benefits, not
           legal entitlements, and they follow the rules shown in the app, which can include a minimum transaction before a bonus
           unlocks or pays out, minimum payout amounts and payout schedules.
         </P>
@@ -260,8 +285,11 @@ const SECTIONS = [
           ]}
         />
         <P>
-          Ambassadors must also follow any additional rules we give them. Rewards may have tax implications for which you are
-          responsible.
+          Ambassadors are appointed by us and receive a personal promo code. They earn a fixed amount on qualifying gift card and
+          crypto trades by people who sign up with their code, and a share of our profit on eSIM, virtual number and digital
+          account purchases, at the rates shown in the app. Ambassadors must not make false or misleading claims about Bittrixpay,
+          including calling it a bank, a savings product or an investment, and must follow any additional rules we give them. We
+          may end an appointment at any time. Rewards may have tax implications for which you are responsible.
         </P>
       </>
     ),
@@ -294,7 +322,7 @@ const SECTIONS = [
       <>
         <P>
           To meet our legal duties and protect users, we may, without prior notice where the law or the risk requires it: ask for
-          more information; restrict, hold or freeze a wallet, a transaction or a withdrawal; decline a transaction; reverse a
+          more information; restrict, hold or freeze an account, a balance, a transaction or a withdrawal; decline a transaction; reverse a
           credit; and close an account. We may be required to report activity to regulators and law enforcement and to follow
           court orders. Where the law forbids us from telling you, we will not.
         </P>
@@ -465,11 +493,11 @@ const SECTIONS = [
 
 const INTRO = (
   <>
-    These terms set out the rules for using Bittrixpay: what we provide, what we expect from you, how your money and records are
-    handled, and what happens if something goes wrong. Please read them carefully.
+    These terms set out the rules for using Bittrixpay: what we provide, what we expect from you, how your transactions and records
+    are handled, and what happens if something goes wrong. Please read them carefully.
   </>
 )
 
 export default function TermsOfService() {
-  return <LegalLayout title="Terms of Service" updated="6 December 2026" intro={INTRO} sections={SECTIONS} />
+  return <LegalLayout title="Terms of Service" updated="7 December 2026" intro={INTRO} sections={SECTIONS} />
 }

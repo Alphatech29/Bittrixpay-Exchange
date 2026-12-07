@@ -1,6 +1,7 @@
 export const PAGE_TITLES = {
-  '/': 'Bittrixpay | Secure Digital Wallet for Naira and Crypto',
+  '/': 'Bittrixpay | Sell Gift Cards and Crypto for Naira',
   '/about': 'About us | Bittrixpay',
+  '/ambassador': 'Ambassador programme | Bittrixpay',
   '/crypto': 'Crypto deposit and swap | Bittrixpay',
   '/gift-cards': 'Sell gift cards | Bittrixpay',
   '/blog': 'Blog | Bittrixpay',
