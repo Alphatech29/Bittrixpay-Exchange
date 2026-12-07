@@ -1,0 +1,362 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette (source: Name That Color) */
+  --color-everglade: #1c402e;
+  --color-golden-dream: #f0d52d;
+  --color-concrete: #f2f2f2;
+
+  /* Brand roles (same in both modes) */
+  --color-primary: var(--color-everglade);
+  --color-accent: var(--color-golden-dream);
+  --color-deep: #163326;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-headline: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-marquee: marquee 45s linear infinite;
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-drop-in: drop-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-reveal: reveal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-sms-waiting: sms-waiting 9s ease-in-out infinite;
+  --animate-sms-arrived: sms-arrived 9s ease-in-out infinite;
+  --animate-route: route 1.4s linear infinite;
+  --animate-ping-slow: ping-slow 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-fade-in: fade-in 0.2s ease-out both;
+  --animate-pop-in: pop-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-slide-in-right: slide-in-right 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-orbit: orbit 2.6s linear infinite;
+  --animate-breathe: breathe 2.4s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
+  --animate-loader-sweep: loader-sweep 1.5s ease-in-out infinite;
+
+  /* eSIM map: dashes travel along the highlighted connection, and the home pin pulses */
+  @keyframes route {
+    to {
+      stroke-dashoffset: -28;
+    }
+  }
+  @keyframes ping-slow {
+    75%,
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+
+  /* Sweet alert: backdrop fade, dialog pop */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+  }
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+  }
+
+  /* Virtual numbers hero: "Waiting for SMS" swaps with the arrived code, then loops */
+  @keyframes sms-waiting {
+    0%,
+    42% {
+      opacity: 1;
+    }
+    48%,
+    94% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes sms-arrived {
+    0%,
+    46% {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    54%,
+    90% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    96%,
+    100% {
+      opacity: 0;
+      transform: translateY(0);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes reveal {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+  @keyframes drop-in {
+    from {
+      opacity: 0;
+      transform: translateY(-1.25rem);
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+
+  /* Office preloader: three satellite dots orbiting the mark, the mark itself breathing,
+     a soft halo pulsing behind it, and an indeterminate sweep underneath. */
+  @keyframes orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes breathe {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.08);
+    }
+  }
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.7;
+      transform: scale(1.18);
+    }
+  }
+  @keyframes loader-sweep {
+    0% {
+      transform: translateX(-110%);
+    }
+    100% {
+      transform: translateX(210%);
+    }
+  }
+}
+
+/* Roles that flip with the mode; values come from the :root variables below */
+@theme inline {
+  --color-surface: var(--bg);
+  --color-content: var(--text-h);
+  --color-muted: var(--text);
+  --color-line: var(--border);
+  --color-card: var(--card);
+  --color-panel: var(--panel);
+  --color-gain: var(--gain);
+  --color-loss: var(--loss);
+
+  /* Office console: near-black surfaces, one flipping accent */
+  --color-canvas: var(--canvas);
+  --color-raised: var(--raised);
+  --color-overlay: var(--overlay);
+  --color-hairline: var(--hairline);
+  --color-hairline-hi: var(--hairline-hi);
+  --color-ink-1: var(--ink-1);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-brand: var(--brand);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --shadow-popover: var(--popover-shadow);
+}
+
+/* `dark:` utilities follow the data-theme attribute instead of the OS setting */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+  --text: color-mix(in srgb, var(--color-everglade) 75%, var(--color-concrete));
+  --text-h: var(--color-everglade);
+  --bg: var(--color-concrete);
+  --border: color-mix(in srgb, var(--color-everglade) 15%, var(--color-concrete));
+  --card: color-mix(in srgb, var(--color-everglade) 4%, var(--color-concrete));
+  --panel: #ffffff;
+  --gain: #12805c;
+  --loss: #c93b32;
+
+  /* Office console, light: same brand palette as the public site */
+  --canvas: var(--bg);
+  --raised: var(--panel);
+  --overlay: var(--panel);
+  --hairline: var(--border);
+  --hairline-hi: color-mix(in srgb, var(--color-everglade) 28%, var(--color-concrete));
+  --ink-1: var(--text-h);
+  --ink-2: var(--text);
+  --ink-3: color-mix(in srgb, var(--color-everglade) 50%, var(--color-concrete));
+  --brand: var(--color-primary);
+  --success: var(--gain);
+  --warning: #a16207;
+  --danger: var(--loss);
+  --popover-shadow: 0 16px 40px -16px color-mix(in srgb, var(--color-everglade) 30%, transparent);
+
+  color-scheme: light;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dark mode: set on <html data-theme="dark"> (see src/theme.js).
+   Also matches a subtree, so a panel can pin itself dark. */
+:root[data-theme='dark'],
+[data-theme='dark'] {
+  color-scheme: dark;
+  --text: color-mix(in srgb, var(--color-concrete) 75%, var(--color-everglade));
+  --text-h: var(--color-concrete);
+  --bg: var(--color-everglade);
+  --border: color-mix(in srgb, var(--color-concrete) 18%, var(--color-everglade));
+  --card: color-mix(in srgb, var(--color-concrete) 6%, var(--color-everglade));
+  --panel: color-mix(in srgb, var(--color-concrete) 7%, var(--color-everglade));
+  --gain: #4ade9d;
+  --loss: #ff8079;
+
+  /* Office console, dark: same brand palette as the public site */
+  --canvas: var(--bg);
+  --raised: var(--panel);
+  --overlay: color-mix(in srgb, var(--color-concrete) 10%, var(--color-everglade));
+  --hairline: var(--border);
+  --hairline-hi: color-mix(in srgb, var(--color-concrete) 30%, var(--color-everglade));
+  --ink-1: var(--text-h);
+  --ink-2: var(--text);
+  --ink-3: color-mix(in srgb, var(--color-concrete) 50%, var(--color-everglade));
+  --brand: var(--color-accent);
+  --success: var(--gain);
+  --warning: #d29922;
+  --danger: var(--loss);
+  --popover-shadow: 0 16px 40px -16px rgb(0 0 0 / 0.5);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Brief cross-fade of every themed surface while the theme is being switched */
+:root.theme-fade,
+:root.theme-fade *,
+:root.theme-fade *::before,
+:root.theme-fade *::after {
+  transition:
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    color 0.4s ease,
+    fill 0.4s ease,
+    stroke 0.4s ease,
+    box-shadow 0.4s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Headline style: same Manrope family, bolder. Used for headings and big numbers */
+@utility font-display {
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+/* Page gutter + max width used by every landing section */
+@utility wrap {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 40rem) {
+    padding-inline: 2rem;
+  }
+  @media (min-width: 90rem) {
+    max-width: 80rem;
+  }
+}
+
+/* Headline style: the Plus Jakarta Sans face used for big public-site headings */
+@utility headline {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+/* Scroll reveal: Reveal sets data-in once the element enters the viewport */
+@utility reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  &[data-in='true'] {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Thin, quiet scrollbar for console panels */
+@utility scrollbar-quiet {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline-hi) transparent;
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--hairline-hi);
+    border-radius: 9999px;
+  }
+}
+
+/* Subtle paper grain, used as an overlay with low opacity */
+@utility bg-grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Hides the native up/down stepper on a number input, in every engine. */
+@utility no-spinner {
+  -moz-appearance: textfield;
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
