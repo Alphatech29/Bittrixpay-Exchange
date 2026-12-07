@@ -4,6 +4,8 @@ import { getPublicSettings } from '../services/publicSite.service'
 const EMPTY = {
   storeLinks: { ios: null, android: null },
   contact: { email: null, phone: null, address: null },
+  social: { facebook: null, x: null, telegram: null, tiktok: null, youtube: null },
+  site: { name: null, tagline: null },
 }
 
 // shared by every component on the site, so the settings are requested once

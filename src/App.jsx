@@ -12,6 +12,7 @@ import Crypto from './general/crypto.jsx'
 import DigitalAccounts from './general/digitalaccounts.jsx'
 import Electricity from './general/electricity.jsx'
 import Esim from './general/esim.jsx'
+import GiftCards from './general/giftcards.jsx'
 import Home from './general/home.jsx'
 import NotFound from './general/notfound.jsx'
 import PrivacyPolicy from './general/privacypolicy.jsx'
@@ -55,7 +56,7 @@ function App() {
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/electricity" element={<Electricity />} />
-          <Route path="/gift-cards" element={<Navigate to="/" replace />} />
+          <Route path="/gift-cards" element={<GiftCards />} />
           <Route path="/digital-accounts" element={<DigitalAccounts />} />
           <Route path="/esim" element={<Esim />} />
           <Route path="/airtime-data" element={<AirtimeData />} />

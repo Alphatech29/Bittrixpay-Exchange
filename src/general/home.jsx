@@ -11,7 +11,7 @@ import Section, { Eyebrow, Headline, SectionHead } from '../components/site/Sect
 import ServiceCard from '../components/site/ServiceCard'
 import SiteButton from '../components/site/SiteButton'
 import { BLOG_POSTS } from '../constants/blogPosts'
-import { COIN_LOGOS, DISCO_LOGOS, FLAGS, HOME_FAQS, NETWORK_LOGOS, SERVICES } from '../constants/site'
+import { COIN_LOGOS, DISCO_LOGOS, FLAGS, GIFT_CARD_LOGOS, HOME_FAQS, NETWORK_LOGOS, SERVICES } from '../constants/site'
 
 const TRUST = ['Naira and crypto in one wallet', 'Separate PIN on every withdrawal', 'Biometric unlock']
 
@@ -187,7 +187,7 @@ function Services() {
 
   return (
     <Section id="services">
-      <SectionHead eyebrow="Services" title="Six services." accent="One balance.">
+      <SectionHead eyebrow="Services" title="Seven services." accent="One balance.">
         Everything runs from the same Naira wallet, so there are no extra accounts to fund and no apps to juggle.
       </SectionHead>
 
@@ -221,9 +221,14 @@ function Services() {
             <LogoRow items={NETWORK_LOGOS} />
           </ServiceCard>
         </Reveal>
-        <Reveal className="flex lg:col-span-12">
+        <Reveal className="flex lg:col-span-7">
           <ServiceCard service={by('electricity')} className="w-full">
             <LogoRow items={DISCO_LOGOS.slice(0, 8)} />
+          </ServiceCard>
+        </Reveal>
+        <Reveal delay={90} className="flex lg:col-span-5">
+          <ServiceCard service={by('gift-cards')} className="w-full">
+            <LogoRow items={GIFT_CARD_LOGOS} />
           </ServiceCard>
         </Reveal>
       </div>

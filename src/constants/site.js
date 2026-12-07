@@ -1,3 +1,5 @@
+import { GIFT_CARD_BRANDS } from './giftCards'
+
 // Shared data for the public website: services, navigation, store links and common FAQs
 
 export const SITE = {
@@ -38,6 +40,14 @@ export const SERVICES = [
     group: 'Money',
     short: 'Deposit crypto, swap to Naira',
     blurb: 'Deposit Bitcoin, USDT and more, then swap to Naira and withdraw to your bank account.',
+  },
+  {
+    key: 'gift-cards',
+    to: '/gift-cards',
+    name: 'Gift cards',
+    group: 'Money',
+    short: 'Sell gift cards for Naira',
+    blurb: 'Check the live rate, submit your Amazon, Apple, Steam or other card, and get Naira once approved.',
   },
   {
     key: 'airtime-data',
@@ -133,6 +143,10 @@ export const COIN_LOGOS = [
   { name: 'Solana', symbol: 'SOL', src: '/crypto/sol.png' },
   { name: 'Tron', symbol: 'TRX', src: '/crypto/tron.png' },
 ]
+
+const HOME_GIFT_CARDS = ['amazon', 'apple', 'steam', 'googleplay', 'playstation', 'razer']
+
+export const GIFT_CARD_LOGOS = HOME_GIFT_CARDS.map((key) => GIFT_CARD_BRANDS.find((brand) => brand.key === key))
 
 export const DISCO_LOGOS = [
   { name: 'AEDC', src: '/electricity/aedc.png' },

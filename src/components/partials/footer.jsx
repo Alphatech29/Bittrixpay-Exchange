@@ -8,8 +8,17 @@ import { usePublicSettings } from '../../hooks/usePublicSettings'
 const LINK =
   'text-[13.5px] text-concrete/65 transition-colors duration-200 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded'
 
+const SOCIAL_LABELS = [
+  ['facebook', 'Facebook'],
+  ['x', 'X'],
+  ['telegram', 'Telegram'],
+  ['tiktok', 'TikTok'],
+  ['youtube', 'YouTube'],
+]
+
 export default function Footer() {
-  const { contact } = usePublicSettings()
+  const { contact, social } = usePublicSettings()
+  const socialLinks = SOCIAL_LABELS.filter(([key]) => social[key])
   const [showTop, setShowTop] = useState(false)
 
   useEffect(() => {
@@ -95,6 +104,17 @@ export default function Footer() {
       <div className="border-t border-concrete/10">
         <div className="wrap flex flex-col items-start justify-between gap-1.5 py-4 text-[12.5px] text-concrete/55 sm:flex-row sm:items-center">
           <p>&copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+          {socialLinks.length > 0 && (
+            <ul className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              {socialLinks.map(([key, label]) => (
+                <li key={key}>
+                  <a href={social[key]} target="_blank" rel="noopener noreferrer" className={LINK}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
 
