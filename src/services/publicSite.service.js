@@ -17,6 +17,7 @@ function cleanSettings(data) {
     contact: {
       email: text(contact.email),
       legalEmail: text(contact.legalEmail),
+      ambassadorEmail: text(contact.ambassadorEmail),
       phone: text(contact.phone),
       address: text(contact.address),
     },
@@ -34,6 +35,7 @@ export async function getPublicSettings(signal) {
   const timeout = AbortSignal.timeout(TIMEOUT_MS)
   const response = await fetch(`${PUBLIC_URL}/settings`, {
     credentials: 'omit',
+    cache: 'no-cache',
     headers: { Accept: 'application/json' },
     signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
   })

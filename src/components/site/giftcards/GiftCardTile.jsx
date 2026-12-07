@@ -7,8 +7,8 @@ export default function GiftCardTile({ brand, topRate, onSelect }) {
       aria-label={`Check the ${brand.name} gift card rate`}
       className="group relative isolate flex aspect-[1.586] w-full flex-col justify-between overflow-hidden rounded-2xl bg-white p-4 text-left ring-1 ring-black/6 shadow-[0_1px_2px_rgb(28_64_46/0.06),0_12px_28px_-18px_rgb(28_64_46/0.35)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_2px_4px_rgb(28_64_46/0.06),0_26px_44px_-22px_rgb(28_64_46/0.5)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary sm:p-5 dark:ring-white/10 dark:focus-visible:outline-accent"
     >
-      <span aria-hidden="true" className="absolute -top-16 -right-16 -z-10 size-40 rounded-full border-[14px] border-everglade/[0.035]" />
-      <span aria-hidden="true" className="absolute -top-8 -right-8 -z-10 size-24 rounded-full border-[10px] border-everglade/[0.035]" />
+      <span aria-hidden="true" className="absolute -top-16 -right-16 -z-10 size-40 rounded-full border-14 border-everglade/[0.035]" />
+      <span aria-hidden="true" className="absolute -top-8 -right-8 -z-10 size-24 rounded-full border-10 border-everglade/[0.035]" />
       <span
         aria-hidden="true"
         className="absolute inset-y-0 -left-1/2 -z-10 w-1/2 -skew-x-12 bg-linear-to-r from-transparent via-golden-dream/18 to-transparent opacity-0 transition-all duration-700 group-hover:left-full group-hover:opacity-100 motion-reduce:hidden"

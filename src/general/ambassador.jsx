@@ -86,7 +86,7 @@ const NEVER = [
 const QUESTIONS = [
   {
     q: 'How do I become an ambassador?',
-    a: 'Use the apply button on this page to send us a short note. Tell us who you are, where your audience is and how you plan to share Bittrixpay. Our team reviews every application, and if you are a fit we set up your ambassador account and promo code.',
+    a: 'Use the apply button on this page, or email our ambassador team, to send us a short note. Tell us who you are, where your audience is and how you plan to share Bittrixpay. Our team reviews every application, and if you are a fit we set up your ambassador account and promo code.',
   },
   {
     q: 'Does it cost anything to join?',
@@ -141,15 +141,15 @@ function Guilloche({ className = '', rings = 14 }) {
 // The ambassador pass: an engraved card with a promo code, tilted in 3D with a passing sheen
 function Pass() {
   return (
-    <div className="[perspective:1400px]">
+    <div className="perspective-[1400px]">
       <div
         className="home-motion relative aspect-[1.586] w-full max-w-md overflow-hidden rounded-[1.6rem] bg-[linear-gradient(135deg,#24513a_0%,var(--color-everglade)_45%,#0f241a_100%)] p-6 shadow-[0_60px_90px_-40px_rgb(0_0_0/0.8)] ring-1 ring-golden-dream/30 sm:p-8"
         style={{ animation: 'amb-tilt 9s ease-in-out infinite', transformStyle: 'preserve-3d' }}
       >
-        <Guilloche className="absolute -top-24 -right-28 size-[30rem] text-golden-dream/20" />
+        <Guilloche className="absolute -top-24 -right-28 size-120 text-golden-dream/20" />
         <div
           aria-hidden="true"
-          className="home-motion pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-concrete/15 to-transparent"
+          className="home-motion pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-linear-to-r from-transparent via-concrete/15 to-transparent"
           style={{ animation: 'amb-sheen 6s ease-in-out infinite' }}
         />
 
@@ -179,8 +179,8 @@ function Pass() {
 function Hero({ apply }) {
   return (
     <section className="relative isolate overflow-hidden bg-deep text-concrete">
-      <Guilloche className="pointer-events-none absolute -bottom-64 -left-56 -z-10 size-[56rem] text-golden-dream/[0.07]" rings={22} />
-      <div aria-hidden="true" className="absolute top-0 right-0 -z-10 size-[42rem] translate-x-1/3 -translate-y-1/3 rounded-full bg-golden-dream/10 blur-3xl" />
+      <Guilloche className="pointer-events-none absolute -bottom-64 -left-56 -z-10 size-224 text-golden-dream/[0.07]" rings={22} />
+      <div aria-hidden="true" className="absolute top-0 right-0 -z-10 size-168 translate-x-1/3 -translate-y-1/3 rounded-full bg-golden-dream/10 blur-3xl" />
 
       <div className="wrap grid items-center gap-14 pt-32 pb-20 sm:pt-36 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:pb-28">
         <div className="motion-safe:animate-fade-up">
@@ -193,7 +193,7 @@ function Hero({ apply }) {
             on every successful transaction those people make. One personal code. Earnings that keep coming.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <SiteButton {...apply} size="lg">Apply to be an ambassador</SiteButton>
+            {apply && <SiteButton href={apply} size="lg">Apply to be an ambassador</SiteButton>}
             <SiteButton href="#how-it-works" variant="light" size="lg">See how it works</SiteButton>
           </div>
         </div>
@@ -268,7 +268,7 @@ function Compare() {
                 <span className="mr-2 font-semibold text-content sm:hidden">Referral:</span>
                 {row.referral}
               </p>
-              <p className="px-5 pt-2 pb-5 text-[14px] text-content sm:bg-everglade/[0.04] sm:py-5 dark:sm:bg-concrete/[0.04]">
+              <p className="px-5 pt-2 pb-5 text-[14px] text-content sm:bg-everglade/4 sm:py-5 dark:sm:bg-concrete/4">
                 <span className="mr-2 font-semibold text-primary sm:hidden dark:text-accent">Ambassador:</span>
                 {row.ambassador}
               </p>
@@ -311,7 +311,7 @@ function Journey() {
           <ol className="relative grid gap-10 border-l border-golden-dream/30 pl-8 lg:grid-cols-5 lg:gap-6 lg:border-l-0 lg:pl-0">
             {JOURNEY.map((step, index) => (
               <Reveal as="li" key={step.title} delay={index * 120} className="relative">
-                <span className="absolute top-1 -left-[2.4rem] grid size-5 place-items-center rounded-full bg-everglade ring-1 ring-golden-dream lg:static lg:mb-0 lg:size-auto lg:place-items-start lg:bg-transparent lg:ring-0">
+                <span className="absolute top-1 left-[-2.4rem] grid size-5 place-items-center rounded-full bg-everglade ring-1 ring-golden-dream lg:static lg:mb-0 lg:size-auto lg:place-items-start lg:bg-transparent lg:ring-0">
                   <span className="size-1.5 rounded-full bg-golden-dream lg:hidden" />
                 </span>
                 <span className="relative hidden size-14 place-items-center rounded-full bg-everglade font-mono text-[15px] text-golden-dream ring-1 ring-golden-dream/50 lg:grid">
@@ -350,12 +350,12 @@ function Earnings() {
     <section className="bg-surface py-24 sm:py-32">
       <div className="wrap grid items-start gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
         <Reveal className="relative">
-          <div className="relative overflow-hidden rounded-[2rem]">
+          <div className="relative overflow-hidden rounded-4xl">
             <img
               src={deskImage}
               alt="A smiling young man at his laptop in a Lagos office"
               loading="lazy"
-              className="aspect-[4/5] w-full object-cover object-[30%_center]"
+              className="aspect-4/5 w-full object-cover object-[30%_center]"
             />
             <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-deep/70 p-5 text-concrete ring-1 ring-concrete/15 backdrop-blur-md sm:inset-x-6 sm:bottom-6">
               <p className={`${LABEL} text-golden-dream`}>Your ambassador screen</p>
@@ -366,7 +366,7 @@ function Earnings() {
               </div>
             </div>
           </div>
-          <div aria-hidden="true" className="absolute -top-5 -left-5 -z-10 size-40 rounded-[2rem] border border-golden-dream/60" />
+          <div aria-hidden="true" className="absolute -top-5 -left-5 -z-10 size-40 rounded-4xl border border-golden-dream/60" />
         </Reveal>
 
         <div>
@@ -457,10 +457,10 @@ function Standard() {
   return (
     <section className="bg-surface pb-24 sm:pb-32">
       <div className="wrap">
-        <Reveal className="overflow-hidden rounded-[2rem] bg-deep text-concrete">
+        <Reveal className="overflow-hidden rounded-4xl bg-deep text-concrete">
           <div className="grid lg:grid-cols-[0.9fr_1fr_1fr]">
             <div className="relative isolate overflow-hidden p-8 sm:p-10">
-              <Guilloche className="absolute -right-40 -bottom-40 -z-10 size-[26rem] text-golden-dream/10" />
+              <Guilloche className="absolute -right-40 -bottom-40 -z-10 size-104 text-golden-dream/10" />
               <p className={`${LABEL} text-golden-dream`}>The ambassador standard</p>
               <h2 className="headline mt-5 text-[1.9rem] sm:text-[2.3rem]">Your name is on every introduction.</h2>
               <p className="mt-5 text-[14.5px] leading-relaxed text-concrete/65">
@@ -541,24 +541,33 @@ function Questions() {
   )
 }
 
-function Apply({ apply, hasEmail }) {
+function Apply({ apply, email }) {
   return (
     <section id="apply" className="scroll-mt-20 bg-surface pb-24 sm:pb-32">
       <div className="wrap">
-        <Reveal className="relative isolate overflow-hidden rounded-[2rem] border border-line bg-panel p-8 sm:p-14">
-          <Guilloche className="absolute -top-48 -right-48 -z-10 size-[34rem] text-primary/10 dark:text-accent/10" />
+        <Reveal className="relative isolate overflow-hidden rounded-4xl border border-line bg-panel p-8 sm:p-14">
+          <Guilloche className="absolute -top-48 -right-48 -z-10 size-136 text-primary/10 dark:text-accent/10" />
           <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-end">
             <div>
               <p className={`${LABEL} text-primary dark:text-accent`}>Apply</p>
               <h2 className="headline mt-5 text-[2.3rem] text-content sm:text-[3.2rem]">Bring your people. We will do the rest.</h2>
               <p className="mt-5 max-w-lg text-[15.5px] leading-relaxed text-muted">
-                Send us a short note. Our team reads every application and replies to the ones that fit the programme.
+                Our team reads every application personally and replies to the ones that fit the programme, usually
+                with a short call to get to know you before your ambassador account is set up.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <SiteButton {...apply} size="lg">{hasEmail ? 'Email your application' : 'Apply through contact'}</SiteButton>
-                <p className="text-[13px] text-muted">Not on Bittrixpay yet? Get the app first.</p>
-              </div>
-              <StoreBadges className="mt-6" />
+              {email && (
+                <div className="mt-8 max-w-lg border-l-2 border-accent pl-5">
+                  <p className="text-[15px] leading-relaxed text-content">
+                    To apply, send an email to{' '}
+                    <a href={apply} className="font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:text-primary dark:hover:text-accent">
+                      {email}
+                    </a>{' '}
+                    with the subject &quot;Ambassador application&quot;, and include the details in the checklist.
+                  </p>
+                </div>
+              )}
+              <p className="mt-8 text-[13px] text-muted">Not on Bittrixpay yet? Download the app and create your account first.</p>
+              <StoreBadges className="mt-4" />
             </div>
             <div className="rounded-2xl bg-surface p-6 ring-1 ring-line sm:p-7">
               <p className="text-[13px] font-semibold tracking-[0.18em] text-content uppercase">Include in your note</p>
@@ -589,9 +598,10 @@ const APPLY_BODY = [
 
 export default function Ambassador() {
   const { contact } = usePublicSettings()
-  const apply = contact.email
-    ? { href: `mailto:${contact.email}?subject=${encodeURIComponent('Ambassador application')}&body=${encodeURIComponent(APPLY_BODY)}` }
-    : { to: '/contact' }
+  const email = contact.ambassadorEmail
+  const apply = email
+    ? `mailto:${email}?subject=${encodeURIComponent('Ambassador application')}&body=${encodeURIComponent(APPLY_BODY)}`
+    : null
 
   return (
     <main>
@@ -605,7 +615,7 @@ export default function Ambassador() {
       <Standard />
       <City />
       <Questions />
-      <Apply apply={apply} hasEmail={Boolean(contact.email)} />
+      <Apply apply={apply} email={email} />
     </main>
   )
 }

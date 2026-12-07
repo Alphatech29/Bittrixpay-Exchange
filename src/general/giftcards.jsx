@@ -269,7 +269,7 @@ function Checklist() {
 
   return (
     <Section className="pt-0 sm:pt-0 lg:pt-0">
-      <Reveal className="overflow-hidden rounded-[2rem] border border-line bg-panel">
+      <Reveal className="overflow-hidden rounded-4xl border border-line bg-panel">
         <div className="border-b border-line p-7 sm:p-10">
           <Headline accent="every single one.">We check every card,</Headline>
           <p className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-muted">
@@ -305,7 +305,7 @@ function Questions() {
 function Closing() {
   return (
     <section id="download" className="wrap scroll-mt-24 pb-16 sm:pb-24">
-      <Reveal className="relative isolate overflow-hidden rounded-[2rem] border border-line bg-panel px-6 py-14 text-center sm:px-12 sm:py-20">
+      <Reveal className="relative isolate overflow-hidden rounded-4xl border border-line bg-panel px-6 py-14 text-center sm:px-12 sm:py-20">
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-everglade via-golden-dream to-everglade" />
         <div aria-hidden="true" className="absolute -bottom-48 left-1/2 -z-10 size-120 -translate-x-1/2 rounded-full bg-accent/16 blur-3xl dark:bg-accent/8" />
         <Headline accent="than in a drawer." className="mx-auto max-w-2xl">

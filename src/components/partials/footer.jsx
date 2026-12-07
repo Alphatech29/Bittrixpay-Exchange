@@ -48,7 +48,7 @@ export default function Footer() {
 
       <p
         aria-hidden="true"
-        className="headline pointer-events-none absolute inset-x-0 -bottom-[0.12em] -z-10 text-center text-[clamp(5rem,23vw,19rem)] leading-none whitespace-nowrap text-concrete/5 select-none"
+        className="headline pointer-events-none absolute inset-x-0 bottom-[-0.12em] -z-10 text-center text-[clamp(5rem,23vw,19rem)] leading-none whitespace-nowrap text-concrete/5 select-none"
       >
         Bittrixpay
       </p>

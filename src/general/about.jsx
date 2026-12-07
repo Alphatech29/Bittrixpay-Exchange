@@ -63,7 +63,7 @@ const REACH = [
 function Hero() {
   return (
     <section className="relative isolate overflow-hidden">
-      <svg aria-hidden="true" viewBox="0 0 800 800" className="pointer-events-none absolute -top-40 -right-56 -z-10 size-[56rem] opacity-70 dark:opacity-40">
+      <svg aria-hidden="true" viewBox="0 0 800 800" className="pointer-events-none absolute -top-40 -right-56 -z-10 size-224 opacity-70 dark:opacity-40">
         {[380, 320, 260, 200].map((radius) => (
           <circle key={radius} cx="400" cy="400" r={radius} fill="none" stroke="var(--color-golden-dream)" strokeOpacity="0.35" strokeWidth="1" />
         ))}
@@ -94,8 +94,8 @@ function Hero() {
         </div>
 
         <div className="relative mx-auto w-full max-w-md motion-safe:animate-fade-up [animation-delay:150ms]">
-          <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-t-full rounded-b-[2rem] border border-golden-dream/60" />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[2rem] bg-card shadow-[0_40px_80px_-40px_rgb(22_51_38/0.55)]">
+          <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-t-full rounded-b-4xl border border-golden-dream/60" />
+          <div className="relative aspect-4/5 overflow-hidden rounded-t-full rounded-b-4xl bg-card shadow-[0_40px_80px_-40px_rgb(22_51_38/0.55)]">
             <img
               src={heroImage}
               alt="A smiling woman holding up her phone"
@@ -159,7 +159,7 @@ function WaysIn() {
           <Reveal key={item.label} delay={index * 100}>
             <Link
               to={item.to}
-              className="group relative isolate flex min-h-[34rem] flex-col justify-end overflow-hidden rounded-[2rem] p-7 text-concrete focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:min-h-[38rem] sm:p-10 dark:focus-visible:outline-accent"
+              className="group relative isolate flex min-h-136 flex-col justify-end overflow-hidden rounded-4xl p-7 text-concrete focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:min-h-152 sm:p-10 dark:focus-visible:outline-accent"
             >
               <img
                 src={item.image}
@@ -189,7 +189,7 @@ function WaysIn() {
         ))}
       </div>
 
-      <Reveal className="mt-5 grid gap-px overflow-hidden rounded-[2rem] border border-line bg-line lg:grid-cols-2">
+      <Reveal className="mt-5 grid gap-px overflow-hidden rounded-4xl border border-line bg-line lg:grid-cols-2">
         <div className="bg-panel p-8 sm:p-10">
           <p className={`${LABEL} text-muted`}>Spend your balance</p>
           <p className="mt-4 max-w-md text-[15.5px] leading-relaxed text-content">
@@ -228,14 +228,14 @@ function Principles() {
     <section className="wrap pb-20 sm:pb-28">
       <div className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
         <Reveal className="relative">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
+          <div className="relative aspect-4/5 overflow-hidden rounded-4xl">
             <img src={principlesImage} alt="A smiling woman holding her phone" width="1600" height="1068" loading="lazy" className="size-full object-cover object-[68%_center]" />
             <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-deep/70 via-transparent to-transparent" />
             <p className="absolute right-7 bottom-7 left-7 headline text-[1.5rem] leading-snug text-concrete">
               &ldquo;A fair rate and a quick payout. That is the whole promise.&rdquo;
             </p>
           </div>
-          <div aria-hidden="true" className="absolute -right-4 -bottom-4 -z-10 size-40 rounded-[2rem] bg-golden-dream/40" />
+          <div aria-hidden="true" className="absolute -right-4 -bottom-4 -z-10 size-40 rounded-4xl bg-golden-dream/40" />
         </Reveal>
 
         <div>
@@ -265,7 +265,7 @@ function Principles() {
 function Reach() {
   return (
     <section className="px-2.5 sm:px-4">
-      <Reveal className="relative isolate flex min-h-[30rem] items-end overflow-hidden rounded-[2rem] sm:min-h-[36rem] sm:rounded-[2.75rem]">
+      <Reveal className="relative isolate flex min-h-120 items-end overflow-hidden rounded-4xl sm:min-h-144 sm:rounded-[2.75rem]">
         <img src={lagosImage} alt="The Lagos skyline at sunset over the water" width="1600" height="2400" loading="lazy" className="absolute inset-0 -z-20 size-full object-cover object-[center_62%]" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-deep via-deep/45 to-deep/0" />
         <div className="wrap pb-12 text-concrete sm:pb-16">
@@ -295,9 +295,9 @@ function Reach() {
 function Closing() {
   return (
     <section className="wrap pb-20 sm:pb-28">
-      <Reveal className="relative isolate overflow-hidden rounded-[2rem] border border-line bg-panel px-6 py-16 text-center sm:px-12 sm:py-24">
+      <Reveal className="relative isolate overflow-hidden rounded-4xl border border-line bg-panel px-6 py-16 text-center sm:px-12 sm:py-24">
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-everglade via-golden-dream to-everglade" />
-        <svg aria-hidden="true" viewBox="0 0 400 400" className="absolute -bottom-48 left-1/2 -z-10 size-[34rem] -translate-x-1/2 opacity-60 dark:opacity-30">
+        <svg aria-hidden="true" viewBox="0 0 400 400" className="absolute -bottom-48 left-1/2 -z-10 size-136 -translate-x-1/2 opacity-60 dark:opacity-30">
           {[190, 150, 110].map((radius) => (
             <circle key={radius} cx="200" cy="200" r={radius} fill="none" stroke="var(--color-golden-dream)" strokeOpacity="0.5" strokeWidth="1" />
           ))}

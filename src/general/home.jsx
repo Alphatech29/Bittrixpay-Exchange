@@ -145,7 +145,7 @@ const NEWEST = [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slic
 function Hero() {
   return (
     <section className="px-2.5 pt-2 sm:px-4">
-      <div className="relative isolate overflow-hidden rounded-[2rem] bg-deep text-concrete ring-1 ring-golden-dream/15 sm:rounded-[2.75rem]">
+      <div className="relative isolate overflow-hidden rounded-4xl bg-deep text-concrete ring-1 ring-golden-dream/15 sm:rounded-[2.75rem]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="home-motion absolute -top-40 -left-32 size-140 rounded-full bg-golden-dream/18 blur-[110px]" style={{ animation: 'home-drift 18s ease-in-out infinite' }} />
           <div className="home-motion absolute top-1/3 -right-40 size-160 rounded-full bg-everglade blur-[90px]" style={{ animation: 'home-drift 24s ease-in-out -6s infinite reverse' }} />
@@ -240,7 +240,7 @@ function IndexVisual({ row }) {
       {row.logos.map((logo) => (
         <span
           key={logo.name}
-          className={`grid size-10 place-items-center overflow-hidden bg-white ring-2 ring-surface transition-[box-shadow] duration-500 group-hover:ring-deep ${row.round ? 'rounded-full' : 'rounded-xl'}`}
+          className={`grid size-10 place-items-center overflow-hidden bg-white ring-2 ring-surface transition-shadow duration-500 group-hover:ring-deep ${row.round ? 'rounded-full' : 'rounded-xl'}`}
         >
           <img src={logo.src} alt="" loading="lazy" className={row.cover ? 'size-full object-cover' : 'size-6.5 object-contain'} />
         </span>
@@ -424,7 +424,7 @@ function Chapters() {
 function Seal() {
   return (
     <section className="px-2.5 sm:px-4">
-      <div className="relative isolate overflow-hidden rounded-[2rem] bg-panel ring-1 ring-line sm:rounded-[2.75rem]">
+      <div className="relative isolate overflow-hidden rounded-4xl bg-panel ring-1 ring-line sm:rounded-[2.75rem]">
         <div aria-hidden="true" className="absolute -bottom-56 -left-40 -z-10 size-140 rounded-full bg-golden-dream/14 blur-3xl dark:bg-golden-dream/6" />
         <div className="wrap grid items-center gap-14 py-20 sm:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <Reveal className="relative mx-auto grid size-72 place-items-center sm:size-88">
@@ -547,7 +547,7 @@ function Journal() {
         <Reveal>
           <Link to={`/blog/${lead.slug}`} className="group block overflow-hidden rounded-[1.75rem] border border-line bg-panel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:focus-visible:outline-accent">
             <div className="overflow-hidden">
-              <BlogCover variant={lead.cover} category={lead.category} className="aspect-16/9 transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+              <BlogCover variant={lead.cover} category={lead.category} className="aspect-video transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
             </div>
             <div className="p-7 sm:p-9">
               <p className="text-[12.5px] text-muted">
@@ -613,7 +613,7 @@ function Questions() {
 function Finale() {
   return (
     <section id="download" className="scroll-mt-24 px-2.5 pb-4 sm:px-4">
-      <div className="relative isolate overflow-hidden rounded-[2rem] bg-deep px-6 py-24 text-center text-concrete ring-1 ring-golden-dream/15 sm:rounded-[2.75rem] sm:py-32">
+      <div className="relative isolate overflow-hidden rounded-4xl bg-deep px-6 py-24 text-center text-concrete ring-1 ring-golden-dream/15 sm:rounded-[2.75rem] sm:py-32">
         <div aria-hidden="true" className="home-motion absolute -top-48 left-1/2 -z-10 size-160 -translate-x-1/2 rounded-full bg-golden-dream/16 blur-[120px]" style={{ animation: 'home-drift 20s ease-in-out infinite' }} />
         <Bubbles className="-z-10" />
         <p className={`${LABEL} text-golden-dream`}>Bittrixpay for iOS and Android</p>

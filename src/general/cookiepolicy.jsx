@@ -256,7 +256,7 @@ const SECTIONS = [
       <>We keep the use of these technologies to the minimum needed to run a secure service. In particular, we do not:</>,
     ],
     after: (
-      <div className="pl-[3.25rem]">
+      <div className="pl-13">
         <List
         items={[
           'use advertising, retargeting or social media tracking cookies or pixels;',
