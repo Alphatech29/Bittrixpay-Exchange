@@ -9,7 +9,8 @@ import OrbitStage from '../components/site/home/OrbitStage'
 import Reveal from '../components/site/Reveal'
 import SiteButton from '../components/site/SiteButton'
 import StoreBadges from '../components/site/StoreBadges'
-import { BLOG_POSTS, formatPostDate, readMinutes } from '../constants/blogPosts'
+import { useBlogPosts } from '../hooks/useBlog'
+import { formatPostDate } from '../utils/blogFormat'
 import { GIFT_CARD_BRANDS } from '../constants/giftCards'
 import { COIN_LOGOS, DISCO_LOGOS, FLAGS, NETWORK_LOGOS, SERVICES } from '../constants/site'
 
@@ -140,8 +141,6 @@ const QUESTIONS = [
   },
 ]
 
-const NEWEST = [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3)
-
 function Hero() {
   return (
     <section className="px-2.5 pt-2 sm:px-4">
@@ -200,14 +199,16 @@ function Manifesto() {
   return (
     <section className="wrap py-20 sm:py-28 lg:py-32">
       <Reveal className="grid gap-10 lg:grid-cols-[12rem_1fr] lg:gap-16">
-        <p className={`${LABEL} pt-3 text-primary dark:text-accent`}>Why we built it</p>
-        <div>
-          <p className="headline text-[1.9rem] leading-[1.2] text-content sm:text-[2.6rem] lg:text-[3.1rem]">
+        <p className={`${LABEL} pt-2 text-primary dark:text-accent`}>Why we built it</p>
+        <div className="max-w-3xl">
+          <p className="text-[1.3rem] leading-[1.45] font-semibold tracking-tight text-content sm:text-[1.6rem] lg:text-[1.85rem]">
             Turning a gift card or a little crypto into Naira should not mean chasing traders, waiting on replies or guessing
-            the rate.{' '}
-            <span className="text-primary dark:text-accent">Bittrixpay shows you the rate, pays you in Naira and sends it to your bank.</span>
+            the rate.
           </p>
-          <p className="mt-8 max-w-xl text-[16px] leading-relaxed text-muted">
+          <p className="mt-6 border-l-2 border-accent pl-5 text-[1.1rem] leading-relaxed font-semibold text-primary sm:text-[1.25rem] dark:text-accent">
+            Bittrixpay shows you the rate, pays you in Naira and sends it to your bank.
+          </p>
+          <p className="mt-6 max-w-xl text-[15.5px] leading-relaxed text-muted">
             And when you would rather spend than withdraw, the same balance pays for eSIMs, virtual numbers, digital accounts and everyday bills.
           </p>
         </div>
@@ -242,7 +243,7 @@ function IndexVisual({ row }) {
           key={logo.name}
           className={`grid size-10 place-items-center overflow-hidden bg-white ring-2 ring-surface transition-shadow duration-500 group-hover:ring-deep ${row.round ? 'rounded-full' : 'rounded-xl'}`}
         >
-          <img src={logo.src} alt="" loading="lazy" className={row.cover ? 'size-full object-cover' : 'size-6.5 object-contain'} />
+          <img src={logo.src} alt={logo.name} loading="lazy" className={row.cover ? 'size-full object-cover' : 'size-6.5 object-contain'} />
         </span>
       ))}
     </span>
@@ -530,7 +531,9 @@ function Earn() {
 }
 
 function Journal() {
-  const [lead, ...rest] = NEWEST
+  const { posts } = useBlogPosts()
+  const [lead, ...rest] = posts.slice(0, 3)
+  if (!lead) return null
   return (
     <section className="wrap py-20 sm:py-28">
       <Reveal className="flex flex-wrap items-end justify-between gap-6">
@@ -547,11 +550,11 @@ function Journal() {
         <Reveal>
           <Link to={`/blog/${lead.slug}`} className="group block overflow-hidden rounded-[1.75rem] border border-line bg-panel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:focus-visible:outline-accent">
             <div className="overflow-hidden">
-              <BlogCover variant={lead.cover} category={lead.category} className="aspect-video transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+              <BlogCover variant={lead.coverStyle} image={lead.coverImage} category={lead.category} className="aspect-video transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
             </div>
             <div className="p-7 sm:p-9">
               <p className="text-[12.5px] text-muted">
-                {lead.category}, {readMinutes(lead)} min read
+                {lead.category}, {lead.readingMinutes} min read
               </p>
               <h3 className="headline mt-3 text-[1.7rem] text-content transition-colors group-hover:text-primary sm:text-[2.1rem] dark:group-hover:text-accent">{lead.title}</h3>
               <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted">{lead.excerpt}</p>
@@ -564,7 +567,7 @@ function Journal() {
             <Reveal key={post.slug} delay={index * 90} className="flex-1">
               <Link to={`/blog/${post.slug}`} className="group flex h-full flex-col justify-center py-8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:focus-visible:outline-accent">
                 <p className="text-[12.5px] text-muted">
-                  {post.category}, {formatPostDate(post.date)}
+                  {post.category}, {formatPostDate(post.createdAt)}
                 </p>
                 <h3 className="headline mt-3 text-[1.45rem] text-content transition-colors group-hover:text-primary dark:group-hover:text-accent">{post.title}</h3>
                 <p className="mt-2.5 line-clamp-2 text-[14.5px] leading-relaxed text-muted">{post.excerpt}</p>

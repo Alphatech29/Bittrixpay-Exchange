@@ -118,7 +118,7 @@ export default function NetworkMap({ activeHub = null, className = '' }) {
               <span aria-hidden="true" className="absolute inset-0 -m-1 rounded-full bg-accent/50 animate-ping-slow" />
             )}
             <span className={`relative grid place-items-center overflow-hidden rounded-full bg-deep ring-2 ${hub.home || current ? 'size-5 ring-accent sm:size-6' : 'size-3.5 ring-concrete/40 sm:size-4.5'}`}>
-              <img src={hub.flag} alt="" loading="lazy" className="size-full object-cover" />
+              <img src={hub.flag} alt={`${hub.name} flag`} loading="lazy" className="size-full object-cover" />
             </span>
             {(hub.home || current) && (
               <span className="absolute top-full left-1/2 mt-1 hidden -translate-x-1/2 rounded-full bg-deep/90 px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap text-concrete ring-1 ring-concrete/20 sm:block">

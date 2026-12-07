@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { formatPostDate, readMinutes } from '../../constants/blogPosts'
+import { formatPostDate } from '../../utils/blogFormat'
 import BlogCover from './BlogCover'
 
 // Article card: cover, category and reading time, title, short excerpt and date
@@ -11,7 +11,8 @@ export default function BlogCard({ post }) {
     >
       <div className="overflow-hidden">
         <BlogCover
-          variant={post.cover}
+          variant={post.coverStyle}
+          image={post.coverImage}
           category={post.category}
           className="aspect-5/3 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
@@ -20,14 +21,14 @@ export default function BlogCard({ post }) {
         <p className="flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.14em] text-primary uppercase dark:text-accent">
           {post.category}
           <span aria-hidden="true" className="size-1 rounded-full bg-line" />
-          <span className="font-medium tracking-normal text-muted normal-case">{readMinutes(post)} min read</span>
+          <span className="font-medium tracking-normal text-muted normal-case">{post.readingMinutes} min read</span>
         </p>
         <h3 className="headline mt-3 text-[1.45rem] text-content transition-colors group-hover:text-primary dark:group-hover:text-accent">
           {post.title}
         </h3>
         <p className="mt-3 line-clamp-3 text-[14.5px] leading-relaxed text-muted">{post.excerpt}</p>
         <p className="mt-auto flex items-center justify-between border-t border-line pt-4 text-[12.5px] text-muted">
-          {formatPostDate(post.date)}
+          {formatPostDate(post.createdAt)}
           <span className="font-semibold text-primary dark:text-accent">
             Read
             <span aria-hidden="true" className="ml-1.5 inline-block transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>

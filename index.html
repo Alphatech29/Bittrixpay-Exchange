@@ -2,13 +2,16 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/icon.png" />
+    <script>
+      if (location.protocol === 'http:' && /(^|\.)bittrixpay\.com$/.test(location.hostname)) {
+        location.replace('https://' + location.host + location.pathname + location.search + location.hash)
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bittrixpay | Sell Gift Cards and Crypto for Naira</title>
-    <meta
-      name="description"
-      content="Sell gift cards and convert crypto to Naira, then withdraw to your own bank account. Buy eSIMs, virtual numbers and digital accounts, and earn with referrals and the ambassador programme."
-    />
+    <meta name="theme-color" content="#163326" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <!-- seo -->
     <script>
       try {
         var t = localStorage.getItem('theme')

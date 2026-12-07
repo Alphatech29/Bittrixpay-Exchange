@@ -6,9 +6,8 @@ import BlogCover from '../components/site/BlogCover'
 import CtaBand from '../components/site/CtaBand'
 import Reveal from '../components/site/Reveal'
 import Section, { Eyebrow, Headline } from '../components/site/Section'
-import { BLOG_CATEGORIES, BLOG_POSTS, formatPostDate, readMinutes } from '../constants/blogPosts'
-
-const NEWEST_FIRST = [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date))
+import { useBlogPosts } from '../hooks/useBlog'
+import { formatPostDate } from '../utils/blogFormat'
 
 // Large feature card on the brand panel, shown on the unfiltered listing
 function Featured({ post }) {
@@ -25,8 +24,8 @@ function Featured({ post }) {
           <p className="mt-4 max-w-lg text-[15.5px] leading-relaxed text-concrete/70">{post.excerpt}</p>
           <p className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-concrete/60">
             <span>{post.category}</span>
-            <span>{formatPostDate(post.date)}</span>
-            <span>{readMinutes(post)} min read</span>
+            <span>{formatPostDate(post.createdAt)}</span>
+            <span>{post.readingMinutes} min read</span>
           </p>
           <span className="mt-7 text-[13.5px] font-semibold text-accent">
             Read the article
@@ -34,7 +33,7 @@ function Featured({ post }) {
           </span>
         </div>
         <div className="overflow-hidden">
-          <BlogCover variant={post.cover} category={post.category} className="aspect-5/3 transition-transform duration-700 group-hover:scale-[1.03] lg:aspect-auto lg:h-full lg:min-h-96" />
+          <BlogCover variant={post.coverStyle} image={post.coverImage} category={post.category} className="aspect-5/3 transition-transform duration-700 group-hover:scale-[1.03] lg:aspect-auto lg:h-full lg:min-h-96" />
         </div>
       </Link>
     </Reveal>
@@ -44,22 +43,24 @@ function Featured({ post }) {
 export default function Blog() {
   const [params, setParams] = useSearchParams()
   const [query, setQuery] = useState('')
-  const active = BLOG_CATEGORIES.includes(params.get('category')) ? params.get('category') : 'All'
-  const featured = NEWEST_FIRST.find((post) => post.featured) ?? NEWEST_FIRST[0]
+  const { posts: allPosts, categories, state } = useBlogPosts()
+  const categoryNames = categories.map((item) => item.name)
+  const active = categoryNames.includes(params.get('category')) ? params.get('category') : 'All'
+  const featured = allPosts.find((post) => post.isFeatured) ?? allPosts[0]
   const searching = query.trim().length > 0
   const showFeatured = active === 'All' && !searching
 
   const posts = useMemo(() => {
     const term = query.trim().toLowerCase()
-    return NEWEST_FIRST.filter((post) => {
+    return allPosts.filter((post) => {
       if (showFeatured && post === featured) return false
       if (active !== 'All' && post.category !== active) return false
       return !term || `${post.title} ${post.excerpt} ${post.category}`.toLowerCase().includes(term)
     })
-  }, [active, query, featured, showFeatured])
+  }, [allPosts, active, query, featured, showFeatured])
 
   const select = (category) => setParams(category === 'All' ? {} : { category }, { preventScrollReset: true })
-  const count = (category) => (category === 'All' ? BLOG_POSTS.length : BLOG_POSTS.filter((post) => post.category === category).length)
+  const count = (category) => (category === 'All' ? allPosts.length : (categories.find((item) => item.name === category)?.count ?? 0))
 
   return (
     <main>
@@ -81,7 +82,12 @@ export default function Blog() {
         </div>
       </section>
 
-      {showFeatured && (
+      {state === 'loading' && <p className="wrap py-10 text-center text-muted">Loading articles...</p>}
+      {state === 'error' && (
+        <p className="wrap py-10 text-center text-muted">We could not load the articles right now. Please try again shortly.</p>
+      )}
+
+      {showFeatured && featured && (
         <Section className="pt-4 sm:pt-6 lg:pt-6">
           <Featured post={featured} />
         </Section>
@@ -90,7 +96,7 @@ export default function Blog() {
       <Section className={showFeatured ? 'pt-0 sm:pt-0 lg:pt-0' : 'pt-4 sm:pt-6 lg:pt-6'}>
         <div className="flex flex-col gap-4 border-b border-line pb-5 lg:flex-row lg:items-center lg:justify-between">
           <div role="tablist" aria-label="Filter by category" className="scrollbar-quiet -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 lg:pb-0">
-            {['All', ...BLOG_CATEGORIES].map((category) => {
+            {['All', ...categoryNames].map((category) => {
               const selected = category === active
               return (
                 <button
@@ -127,7 +133,7 @@ export default function Blog() {
           {showFeatured ? 'Latest articles' : `${posts.length} ${posts.length === 1 ? 'article' : 'articles'}`}
         </p>
 
-        {posts.length === 0 ? (
+        {state !== 'ready' ? null : posts.length === 0 ? (
           <p className="mt-6 rounded-3xl border border-dashed border-line bg-card px-6 py-14 text-center text-muted">
             No articles match your search.
           </p>

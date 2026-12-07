@@ -9,64 +9,16 @@ import BlogCover from '../components/site/BlogCover'
 import CtaBand from '../components/site/CtaBand'
 import Reveal from '../components/site/Reveal'
 import Section, { SectionHead } from '../components/site/Section'
-import { BLOG_POSTS, findPost, formatPostDate, readMinutes } from '../constants/blogPosts'
+import { SERVICES } from '../constants/site'
+import { useBlogPost } from '../hooks/useBlog'
+import { formatPostDate } from '../utils/blogFormat'
+import { applyHead } from '../utils/seoHead'
+import { NOT_FOUND_META, postMeta } from '../constants/seo'
 import NotFound from './notfound'
 
-const slugify = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
-
-const NEWEST_FIRST = [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date))
-
-function Block({ block, index, number }) {
-  if (block.type === 'h2') {
-    return (
-      <div className="mt-16 first:mt-0">
-        <p className="text-[11.5px] font-semibold tracking-[0.22em] text-primary uppercase dark:text-accent">
-          {String(number).padStart(2, '0')}
-        </p>
-        <h2 id={slugify(block.text)} className="headline mt-2 scroll-mt-28 text-[1.9rem] text-content sm:text-[2.2rem]">
-          {block.text}
-        </h2>
-      </div>
-    )
-  }
-  if (block.type === 'ul') {
-    return (
-      <ul className="mt-6 space-y-3.5">
-        {block.items.map((item) => (
-          <li key={item} className="flex gap-3.5">
-            <span aria-hidden="true" className="mt-3 size-1.5 shrink-0 rounded-full bg-accent" />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-    )
-  }
-  if (block.type === 'ol') {
-    return (
-      <ol className="mt-6 space-y-3">
-        {block.items.map((item, step) => (
-          <li key={item} className="flex gap-4 rounded-2xl border border-line bg-panel p-4">
-            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-[12.5px] font-semibold text-concrete dark:bg-accent dark:text-everglade">
-              {step + 1}
-            </span>
-            <span className="pt-0.5 text-[16px] leading-relaxed">{item}</span>
-          </li>
-        ))}
-      </ol>
-    )
-  }
-  if (block.type === 'callout') {
-    return (
-      <aside className="mt-10 rounded-3xl bg-accent/12 p-6 ring-1 ring-accent/30 sm:p-7 dark:bg-accent/8">
-        <p className="text-[11.5px] font-semibold tracking-[0.18em] text-primary uppercase dark:text-accent">{block.title}</p>
-        <p className="mt-2.5 text-[16px] leading-relaxed text-content">{block.text}</p>
-      </aside>
-    )
-  }
-  if (index === 0) {
-    return <p className="text-[20px] leading-relaxed text-content sm:text-[22px]">{block.text}</p>
-  }
-  return <p className="mt-6">{block.text}</p>
+// The article body, already cleaned by the server and again in the browser
+function ArticleBody({ html }) {
+  return <div className="article-body" dangerouslySetInnerHTML={{ __html: html }} />
 }
 
 // Thin gold bar at the top of the page showing how far through the article you are
@@ -211,7 +163,7 @@ function ShareMenu({ title }) {
 }
 
 function Contents({ headings }) {
-  const ids = useMemo(() => headings.map((heading) => slugify(heading.text)), [headings])
+  const ids = useMemo(() => headings.map((heading) => heading.id), [headings])
   const active = useActiveHeading(ids)
 
   return (
@@ -219,7 +171,7 @@ function Contents({ headings }) {
       <p className="text-[11px] font-semibold tracking-[0.22em] text-primary uppercase dark:text-accent">In this article</p>
       <ul className="mt-4 space-y-1 border-l border-line">
         {headings.map((heading) => {
-          const id = slugify(heading.text)
+          const id = heading.id
           const current = id === active
           return (
             <li key={id}>
@@ -255,17 +207,25 @@ function Adjacent({ post, label }) {
 
 export default function BlogPost() {
   const { slug } = useParams()
-  const post = findPost(slug)
-  if (!post) return <NotFound />
+  const { post, state } = useBlogPost(slug)
 
-  const headings = post.body.filter((block) => block.type === 'h2')
-  const position = NEWEST_FIRST.findIndex((item) => item.slug === post.slug)
-  const newer = NEWEST_FIRST[position - 1]
-  const older = NEWEST_FIRST[position + 1]
-  const more = NEWEST_FIRST.filter((item) => item.slug !== post.slug)
-    .sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category))
-    .slice(0, 3)
-  let sectionNumber = 0
+  useEffect(() => {
+    if (post) applyHead(postMeta(post))
+    else if (state === 'missing') applyHead(NOT_FOUND_META)
+  }, [post, state])
+
+  if (state === 'missing') return <NotFound />
+  if (state === 'error') {
+    return (
+      <main className="wrap py-24 text-center text-muted">
+        We could not load this article right now. Please try again shortly.
+      </main>
+    )
+  }
+  if (!post) return <main className="wrap py-24 text-center text-muted">Loading article...</main>
+
+  const { headings, newer, older, related: more } = post
+  const service = SERVICES.find((item) => item.to === post.service)
 
   return (
     <main>
@@ -285,7 +245,7 @@ export default function BlogPost() {
               <h1 className="headline mt-6 text-[2.2rem] text-content sm:text-5xl lg:text-[3.3rem]">{post.title}</h1>
               <p className="mt-6 max-w-xl text-[17.5px] leading-relaxed text-muted">{post.excerpt}</p>
             </div>
-            <BlogCover variant={post.cover} category={post.category} className="aspect-5/3 w-full max-w-sm rounded-3xl lg:ml-auto" />
+            <BlogCover variant={post.coverStyle} image={post.coverImage} category={post.category} className="aspect-5/3 w-full max-w-sm rounded-3xl lg:ml-auto" />
           </div>
 
           <div className="wrap">
@@ -293,18 +253,18 @@ export default function BlogPost() {
               <div className="flex items-center gap-3">
                 <img src="/icon.png" alt="" width="36" height="36" className="size-9 rounded-xl ring-1 ring-line" />
                 <div className="text-[13.5px]">
-                  <p className="font-semibold text-content">The Bittrixpay team</p>
+                  <p className="font-semibold text-content">{post.authorName ?? 'The Bittrixpay team'}</p>
                   <p className="text-muted">Written by our editors</p>
                 </div>
               </div>
               <dl className="flex gap-8 text-[13.5px]">
                 <div>
                   <dt className="text-[11px] tracking-[0.16em] text-muted uppercase">Published</dt>
-                  <dd className="mt-0.5 font-medium text-content">{formatPostDate(post.date)}</dd>
+                  <dd className="mt-0.5 font-medium text-content">{formatPostDate(post.createdAt)}</dd>
                 </div>
                 <div>
                   <dt className="text-[11px] tracking-[0.16em] text-muted uppercase">Reading time</dt>
-                  <dd className="mt-0.5 font-medium text-content">{readMinutes(post)} min</dd>
+                  <dd className="mt-0.5 font-medium text-content">{post.readingMinutes} min</dd>
                 </div>
                 <div className="hidden sm:block">
                   <dt className="text-[11px] tracking-[0.16em] text-muted uppercase">Category</dt>
@@ -330,8 +290,8 @@ export default function BlogPost() {
               </summary>
               <ul className="space-y-1 border-t border-line px-4 py-3">
                 {headings.map((heading) => (
-                  <li key={heading.text}>
-                    <a href={`#${slugify(heading.text)}`} className="block py-1.5 text-[14px] text-muted hover:text-content">
+                  <li key={heading.id}>
+                    <a href={`#${heading.id}`} className="block py-1.5 text-[14px] text-muted hover:text-content">
                       {heading.text}
                     </a>
                   </li>
@@ -342,10 +302,7 @@ export default function BlogPost() {
 
           <div>
             <div className="text-[17px] leading-[1.8] text-content/80">
-              {post.body.map((block, index) => {
-                if (block.type === 'h2') sectionNumber += 1
-                return <Block key={index} block={block} index={index} number={sectionNumber} />
-              })}
+              <ArticleBody html={post.body} />
             </div>
 
             <div className="mt-14 flex items-center gap-4 rounded-3xl border border-line bg-panel p-5 sm:p-6">
@@ -362,15 +319,22 @@ export default function BlogPost() {
               <div aria-hidden="true" className="pointer-events-none absolute -top-20 -right-16 -z-10 size-64 rounded-full bg-accent/15 blur-3xl" />
               <p className="headline text-[1.8rem] text-concrete!">Try it in the app.</p>
               <p className="mt-2 max-w-md text-[15px] leading-relaxed text-concrete/70">
-                Everything in this guide is a few taps away in your Bittrixpay wallet.
+                Everything in this guide is a few taps away in the Bittrixpay app.
               </p>
-              <Link
-                to="/"
-                state={{ scrollTo: 'download' }}
-                className="mt-5 inline-flex h-10 items-center rounded-full bg-accent px-5 text-[13px] font-semibold text-everglade transition-transform hover:-translate-y-0.5"
-              >
-                Get the app
-              </Link>
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <Link
+                  to="/"
+                  state={{ scrollTo: 'download' }}
+                  className="inline-flex h-10 items-center rounded-full bg-accent px-5 text-[13px] font-semibold text-everglade transition-transform hover:-translate-y-0.5"
+                >
+                  Get the app
+                </Link>
+                {service && (
+                  <Link to={service.to} className="text-[13.5px] font-semibold text-concrete underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">
+                    {service.name} on Bittrixpay
+                  </Link>
+                )}
+              </div>
             </div>
 
             {(newer || older) && (

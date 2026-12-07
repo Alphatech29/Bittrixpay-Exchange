@@ -1,6 +1,7 @@
 import { SERVICES } from '../../constants/site'
 import CtaBand from './CtaBand'
 import Faq from './Faq'
+import RelatedGuides from './RelatedGuides'
 import Reveal from './Reveal'
 import Section, { Eyebrow, Headline, SectionHead } from './Section'
 import ServiceCard from './ServiceCard'
@@ -69,7 +70,7 @@ function Benefits({ items, heading }) {
 function Steps({ items }) {
   return (
     <Section id="how-it-works">
-      <SectionHead eyebrow="How it works" title="Three taps from" accent="wallet to done." />
+      <SectionHead eyebrow="How it works" title="Three taps and" accent="you are done." />
       <ol className="mt-12 grid gap-4 md:grid-cols-3">
         {items.map((step, index) => (
           <Reveal as="li" key={step.title} delay={index * 100} className="relative rounded-3xl border border-line bg-panel p-7">
@@ -117,6 +118,7 @@ export default function ServicePage({ serviceKey, hero, Visual, heroSlot, benefi
           </Reveal>
         </div>
       </Section>
+      <RelatedGuides path={service.to} />
       <Related current={serviceKey} />
       <CtaBand />
     </main>

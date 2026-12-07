@@ -27,13 +27,17 @@ const ART = {
 }
 
 // Abstract cover art in the brand colours, drawn per article
-export default function BlogCover({ variant = 'rings', category, className = '' }) {
+export default function BlogCover({ variant = 'rings', image = null, category, className = '' }) {
   return (
     <div className={`relative isolate overflow-hidden bg-deep ${className}`}>
       <div aria-hidden="true" className="absolute -bottom-24 -left-16 -z-10 size-72 rounded-full bg-everglade blur-2xl" />
-      <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="absolute inset-0 size-full">
-        {ART[variant]}
-      </svg>
+      {image ? (
+        <img src={image} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 size-full object-cover" />
+      ) : (
+        <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="absolute inset-0 size-full">
+          {ART[variant]}
+        </svg>
+      )}
       {category && (
         <span className="absolute bottom-4 left-4 rounded-full bg-concrete/10 px-3 py-1 text-[11px] font-semibold tracking-wider text-concrete uppercase ring-1 ring-concrete/20 backdrop-blur">
           {category}

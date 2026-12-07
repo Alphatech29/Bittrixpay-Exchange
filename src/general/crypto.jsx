@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import CtaBand from '../components/site/CtaBand'
 import Faq from '../components/site/Faq'
+import RelatedGuides from '../components/site/RelatedGuides'
 import Reveal from '../components/site/Reveal'
 import Section, { SectionHead } from '../components/site/Section'
 import SiteButton from '../components/site/SiteButton'
@@ -318,6 +319,7 @@ export default function Crypto() {
           </Reveal>
         </div>
       </Section>
+      <RelatedGuides path="/crypto" />
       <CtaBand />
     </main>
   )

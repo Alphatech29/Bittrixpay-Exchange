@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
-import deskImage from '../assets/ambassador/earner-desk.jpg'
-import cityImage from '../assets/ambassador/lekki-aerial.jpg'
+import deskImage from '../assets/ambassador/earner-desk.webp'
+import cityImage from '../assets/ambassador/lekki-aerial.webp'
 import Reveal from '../components/site/Reveal'
 import SiteButton from '../components/site/SiteButton'
 import StoreBadges from '../components/site/StoreBadges'
@@ -223,10 +223,10 @@ function Idea() {
       <div className="wrap">
         <Reveal>
           <p className={`${LABEL} text-primary dark:text-accent`}>The idea</p>
-          <p className="headline mt-6 max-w-5xl text-[1.9rem] text-content sm:text-[2.6rem] lg:text-[3rem]">
+          <h2 className="headline mt-6 max-w-5xl text-[1.9rem] text-content sm:text-[2.6rem] lg:text-[3rem]">
             An ambassador is a trusted voice who brings people to Bittrixpay
             <span className="text-muted"> and earns every time those people trade or buy.</span>
-          </p>
+          </h2>
         </Reveal>
 
         <div className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-3">
@@ -354,6 +354,8 @@ function Earnings() {
             <img
               src={deskImage}
               alt="A smiling young man at his laptop in a Lagos office"
+              width="1200"
+              height="1600"
               loading="lazy"
               className="aspect-4/5 w-full object-cover object-[30%_center]"
             />
@@ -498,7 +500,7 @@ function Standard() {
 function City() {
   return (
     <section className="relative isolate overflow-hidden">
-      <img src={cityImage} alt="An aerial view of a bridge and neighbourhood in Lekki, Lagos" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover" />
+      <img src={cityImage} alt="An aerial view of a bridge and neighbourhood in Lekki, Lagos" width="1440" height="810" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(22_51_38/0.94)_0%,rgb(22_51_38/0.75)_45%,rgb(22_51_38/0.15)_100%)]" />
       <div className="wrap py-28 text-concrete sm:py-40">
         <Reveal className="max-w-xl">
