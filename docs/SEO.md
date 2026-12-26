@@ -17,6 +17,8 @@ The site address is set once, as `SITE_URL` in `src/constants/seo.js` (`https://
 
 ## Deploying: settings the host must have
 
+On cPanel (Apache) the `.htaccess` file in `public/` already does items 1 to 4, and [DEPLOY.md](DEPLOY.md) shows how pushes to GitHub deploy the site. The list below is for any other host.
+
 1. **Serve the generated HTML files at clean URLs.** `/about` must serve `about.html`, and `/blog/some-post` must serve `blog/some-post.html`. Netlify and Cloudflare Pages do this by default. On Vercel set `"cleanUrls": true`. On Apache or cPanel, add a rewrite that tries `%{REQUEST_URI}.html` before falling back to `index.html`.
 2. **Fall back to `index.html`** for any other path, so the app can show its own not-found page.
 3. **Force HTTPS with a 301 redirect** from `http://` to `https://`, and send this header on every response:

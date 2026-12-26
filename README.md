@@ -165,7 +165,7 @@ The `dist/` folder is a fully static site. Besides the app, the build writes:
 
 Blog posts are fetched from the backend during the build, so **rebuild and redeploy after publishing a post** to add it to the sitemap.
 
-Your host needs a few settings for this to work well, such as clean URLs, an HTTPS redirect and a fallback to `index.html`. They are listed in [docs/SEO.md](docs/SEO.md), together with the Search Console steps.
+Every push to `master` is built and uploaded to the cPanel server automatically by GitHub Actions. The setup steps are in [docs/DEPLOY.md](docs/DEPLOY.md). The `.htaccess` file in `public/` handles clean URLs, the HTTPS redirect and caching. Search Console steps are in [docs/SEO.md](docs/SEO.md).
 
 ## Related projects
 
@@ -180,7 +180,8 @@ Bittrixpay is made of several projects that work together:
 
 ## More documentation
 
-- [docs/SEO.md](docs/SEO.md) covers search setup, deployment settings and the backlink strategy.
+- [docs/DEPLOY.md](docs/DEPLOY.md) covers automatic deployment to cPanel from GitHub.
+- [docs/SEO.md](docs/SEO.md) covers search setup and the backlink strategy.
 - Full product and API documentation is being prepared separately.
 
 ## License
