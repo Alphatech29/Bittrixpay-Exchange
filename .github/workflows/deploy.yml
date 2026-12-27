@@ -69,4 +69,4 @@ jobs:
           password: ${{ secrets.CPANEL_FTP_PASSWORD || secrets.FTP_PASSWORD }}
           protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
           local-dir: ./dist/
-          server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR || 'public_html/' }}
